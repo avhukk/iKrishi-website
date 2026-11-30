@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Compare seven-day forecasts from ECMWF, GFS, ICON and JMA weather models for Dharwad and other Karnataka districts." name="description"/><title>Weather forecast comparison | iKrishi</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/favicon.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/></head><body id="top">
+<header class="header"><nav class="nav container"><a class="brand" href="index.html"><img alt="iKrishi logo" src="assets/ikrishi-logo.svg"/></a><button aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="menu"><a href="index.html#audiences">Who we work with</a><a href="demos.html">Demo Hub</a><a href="index.html#paths">Learning Paths</a><a href="index.html#training">Training &amp; FDPs</a><a href="index.html#publications">Publications</a><a href="index.html#about">About</a><a class="nav-cta" href="index.html#contact">Contact</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="container"><p class="eyebrow">Demo Hub · Live</p><h1>Weather forecast comparison</h1><p>Four global weather models, side by side. When they agree, the forecast is more trustworthy; when they spread apart, plan for more than one outcome.</p></div></section>
+<section class="section"><div class="container">
+<div class="tool-panel">
+<div class="controls">
+<label>Location<select id="loc"></select></label>
+<span class="note" id="locnote"></span>
+</div>
+<div class="msg" id="status">Loading forecasts…</div>
+<div class="kpi-row" id="kpis" hidden>
+<div class="kpi"><small>Models responding</small><b id="k-models">–</b></div>
+<div class="kpi"><small>7-day rainfall, model average</small><b id="k-rain">–</b></div>
+<div class="kpi"><small>7-day rainfall, model range</small><b id="k-range">–</b></div>
+<div class="kpi"><small>Average disagreement in max temperature</small><b id="k-spread">–</b></div>
+</div>
+</div>
+
+<div class="tool-panel"><h2>Daily rainfall by model (mm)</h2><div class="chart-box"><canvas id="rainChart"></canvas></div></div>
+<div class="tool-panel"><h2>Daily maximum temperature by model (°C)</h2><div class="chart-box"><canvas id="tmaxChart"></canvas></div></div>
+<div class="tool-panel"><h2>Past 30 days: rainfall from ERA5 reanalysis (mm)</h2><p class="note">ERA5 is a reconstruction of past weather from observations and a model. It runs about a week behind real time.</p><div class="chart-box"><canvas id="pastChart"></canvas></div><div class="msg" id="pastStatus" hidden></div></div>
+
+<div class="two-col">
+<div class="list-card"><h3>How to read this</h3><ul>
+<li>Each colour is a different global model, run by a different weather centre.</li>
+<li>The <strong>range</strong> of 7-day rainfall shows how much the models disagree. A wide range means uncertain rain.</li>
+<li>Global models cannot resolve individual thunderstorms, so local rainfall can differ a lot from these numbers.</li>
+</ul></div>
+<div class="list-card"><h3>Data and limits</h3><ul>
+<li>Forecasts and ERA5 reanalysis: <a href="https://open-meteo.com/" rel="noopener" target="_blank" style="color:var(--green2);font-weight:800">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
+<li>Models: ECMWF IFS, NOAA GFS, DWD ICON and JMA, as provided by Open-Meteo.</li>
+<li>For learning only. Use India Meteorological Department forecasts and agromet advisories for farm decisions.</li>
+</ul></div>
+</div>
+
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><img alt="iKrishi" src="assets/ikrishi-logo.svg"/><p>Applied AI for agriculture and project-based AI education, from Dharwad.</p></div><div><h3>Demo Hub</h3><a href="demo-weather.html">Weather comparison</a><a href="demo-satellite.html">Satellite view</a><a href="demo-vegetation.html">Vegetation index tool</a><a href="demos.html">All demos</a></div><div><h3>Learning</h3><a href="course-math.html">Mathematics for AI</a><a href="course-ml.html">Machine Learning</a><a href="course-cv.html">Computer Vision</a><a href="course-genai.html">Generative AI</a></div><div><h3>Contact</h3><a href="mailto:info@ikrishi.in">info@ikrishi.in</a><a href="index.html">Home</a><a href="#top">Back to top</a></div></div><div class="container copy">© 2026 iKrishi. All rights reserved.</div></footer><script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+(function(){
+const LOCS=[
+ ["Dharwad",15.4589,75.0078],["Hubballi",15.3647,75.1240],["Belagavi",15.8497,74.4977],["Haveri",14.7951,75.3991],
+ ["Gadag",15.4298,75.6300],["Vijayapura",16.8302,75.7100],["Kalaburagi",17.3297,76.8343],["Raichur",16.2076,77.3463],
+ ["Davanagere",14.4644,75.9218],["Shivamogga",13.9299,75.5681],["Mysuru",12.2958,76.6394],["Bengaluru",12.9716,77.5946]];
+const MODELS=[
+ {id:"ecmwf_ifs025",name:"ECMWF IFS",color:"#2563eb"},
+ {id:"gfs_seamless",name:"NOAA GFS",color:"#16a34a"},
+ {id:"icon_seamless",name:"DWD ICON",color:"#f97316"},
+ {id:"jma_seamless",name:"JMA",color:"#7c3aed"}];
+const sel=document.getElementById("loc"), status=document.getElementById("status");
+const params=new URLSearchParams(location.search);
+let custom=null;
+const plat=parseFloat(params.get("lat")), plon=parseFloat(params.get("lon"));
+if(isFinite(plat)&&isFinite(plon)&&Math.abs(plat)<=90&&Math.abs(plon)<=180){
+  custom=[(params.get("name")||"Selected point").slice(0,40),plat,plon];
+  LOCS.unshift(custom);
+}
+LOCS.forEach((l,i)=>{const o=document.createElement("option");o.value=i;o.textContent=l[0];sel.appendChild(o);});
+const charts={};
+function pick(d,v,id){return d[v]||d[v+"_"+id]||null;}
+function fmtDay(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});}
+function draw(id,type,labels,datasets){
+  if(charts[id])charts[id].destroy();
+  charts[id]=new Chart(document.getElementById(id),{type,data:{labels,datasets},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:type==="bar"}}}});
+}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
+async function load(){
+  const [name,lat,lon]=LOCS[sel.value];
+  document.getElementById("locnote").textContent=lat.toFixed(3)+"°N, "+lon.toFixed(3)+"°E";
+  status.hidden=false;status.className="msg";status.textContent="Loading forecasts for "+name+"…";
+  const base="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKolkata&forecast_days=7&models=";
+  const results=await Promise.all(MODELS.map(m=>getJSON(base+m.id).then(d=>({m,d})).catch(()=>null)));
+  const ok=results.filter(r=>r&&r.d&&r.d.daily&&pick(r.d.daily,"precipitation_sum",r.m.id));
+  if(!ok.length){status.className="msg err";status.textContent="The forecast service did not respond. Please try again in a minute.";return;}
+  const days=ok[0].d.daily.time, labels=days.map(fmtDay);
+  const rain=ok.map(r=>pick(r.d.daily,"precipitation_sum",r.m.id));
+  const tmax=ok.map(r=>pick(r.d.daily,"temperature_2m_max",r.m.id));
+  draw("rainChart","bar",labels,ok.map((r,i)=>({label:r.m.name,data:rain[i],backgroundColor:r.m.color})));
+  draw("tmaxChart","line",labels,ok.map((r,i)=>({label:r.m.name,data:tmax[i],borderColor:r.m.color,backgroundColor:r.m.color,tension:.3})));
+  const totals=rain.map(a=>a.reduce((s,v)=>s+(v||0),0));
+  const avg=totals.reduce((s,v)=>s+v,0)/totals.length;
+  let spreadSum=0,n=0;
+  for(let i=0;i<days.length;i++){const vals=tmax.map(a=>a[i]).filter(v=>v!=null);if(vals.length>1){spreadSum+=Math.max(...vals)-Math.min(...vals);n++;}}
+  document.getElementById("k-models").textContent=ok.length+" of "+MODELS.length;
+  document.getElementById("k-rain").textContent=avg.toFixed(1)+" mm";
+  document.getElementById("k-range").textContent=Math.min(...totals).toFixed(1)+"–"+Math.max(...totals).toFixed(1)+" mm";
+  document.getElementById("k-spread").textContent=n?(spreadSum/n).toFixed(1)+" °C":"–";
+  document.getElementById("kpis").hidden=false;
+  status.hidden=true;
+  loadPast(lat,lon);
+}
+async function loadPast(lat,lon){
+  const ps=document.getElementById("pastStatus");ps.hidden=true;
+  const end=new Date(Date.now()-7*864e5), start=new Date(end.getTime()-29*864e5);
+  const iso=d=>d.toISOString().slice(0,10);
+  try{
+    const d=await getJSON("https://archive-api.open-meteo.com/v1/archive?latitude="+lat+"&longitude="+lon+
+      "&start_date="+iso(start)+"&end_date="+iso(end)+"&daily=precipitation_sum&timezone=Asia%2FKolkata");
+    draw("pastChart","bar",d.daily.time.map(fmtDay),[{label:"ERA5 rainfall",data:d.daily.precipitation_sum,backgroundColor:"#0ea5e9"}]);
+  }catch(e){ps.hidden=false;ps.className="msg err";ps.textContent="Past rainfall could not be loaded right now.";}
+}
+sel.addEventListener("change",load);
+load();
+})();
+</script>
+</body></html>

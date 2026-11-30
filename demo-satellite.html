@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Cloud-free Sentinel-2 satellite imagery of Dharwad district for 2018, 2021 and 2025, with a street-map overlay and links to point weather forecasts." name="description"/><title>Satellite view of Dharwad | iKrishi</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/favicon.svg" rel="icon"/><link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/><link href="styles.css" rel="stylesheet"/></head><body id="top">
+<header class="header"><nav class="nav container"><a class="brand" href="index.html"><img alt="iKrishi logo" src="assets/ikrishi-logo.svg"/></a><button aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="menu"><a href="index.html#audiences">Who we work with</a><a href="demos.html">Demo Hub</a><a href="index.html#paths">Learning Paths</a><a href="index.html#training">Training &amp; FDPs</a><a href="index.html#publications">Publications</a><a href="index.html#about">About</a><a class="nav-cta" href="index.html#contact">Contact</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="container"><p class="eyebrow">Demo Hub · Live</p><h1>Satellite view of Dharwad</h1><p>Cloud-free Sentinel-2 mosaics of the district for three different years. Switch years to see how fields, water bodies and the Hubballi–Dharwad urban area have changed.</p></div></section>
+<section class="section"><div class="container">
+<div class="tool-panel">
+<div class="controls">
+<label>Imagery year<select id="year"><option value="2025">2025</option><option value="2021">2021</option><option value="2018">2018</option></select></label>
+<label>Street-map overlay<select id="overlay"><option value="0">Off</option><option value="0.45">On</option></select></label>
+<span class="note">Click anywhere on the map to read the coordinates and open the weather forecast for that point.</span>
+</div>
+<div class="map" id="map"></div>
+<p class="note" style="margin-top:12px">Each layer is an annual mosaic built from many Sentinel-2 scenes, with clouds removed. It shows the land surface, not a single day.</p>
+</div>
+
+<div class="two-col">
+<div class="list-card"><h3>What to look for</h3><ul>
+<li>Green patches are vegetation. Their extent changes with the season captured in each mosaic.</li>
+<li>Dark blue areas are lakes and tanks. Compare years to see changes in surface water.</li>
+<li>The grey areas between Hubballi and Dharwad are built-up land. Compare 2018 and 2025 for urban growth.</li>
+</ul></div>
+<div class="list-card"><h3>Data and licence</h3><ul>
+<li>Imagery: EOxCloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data for the year shown. Licensed CC BY-NC-SA 4.0 for non-commercial use.</li>
+<li>Street map: © OpenStreetMap contributors.</li>
+<li>Sentinel-2 imagery has 10 m pixels, enough to see fields and roads but not individual plants.</li>
+</ul></div>
+</div>
+
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><img alt="iKrishi" src="assets/ikrishi-logo.svg"/><p>Applied AI for agriculture and project-based AI education, from Dharwad.</p></div><div><h3>Demo Hub</h3><a href="demo-weather.html">Weather comparison</a><a href="demo-satellite.html">Satellite view</a><a href="demo-vegetation.html">Vegetation index tool</a><a href="demos.html">All demos</a></div><div><h3>Learning</h3><a href="course-math.html">Mathematics for AI</a><a href="course-ml.html">Machine Learning</a><a href="course-cv.html">Computer Vision</a><a href="course-genai.html">Generative AI</a></div><div><h3>Contact</h3><a href="mailto:info@ikrishi.in">info@ikrishi.in</a><a href="index.html">Home</a><a href="#top">Back to top</a></div></div><div class="container copy">© 2026 iKrishi. All rights reserved.</div></footer><script src="script.js"></script>
+<script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+const map=L.map("map",{zoomControl:true}).setView([15.43,75.06],11);
+const layers={};
+function s2(year){
+  return L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-"+year+"_3857/default/g/{z}/{y}/{x}.jpg",{
+    maxZoom:17,attribution:'<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data '+year+')'});
+}
+const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,opacity:0,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+let current=s2("2025").addTo(map); osm.addTo(map);
+document.getElementById("year").addEventListener("change",e=>{map.removeLayer(current);current=s2(e.target.value).addTo(map);current.bringToBack();});
+document.getElementById("overlay").addEventListener("change",e=>osm.setOpacity(parseFloat(e.target.value)));
+const places=[["Dharwad",15.4589,75.0078],["Hubballi",15.3647,75.1240]];
+places.forEach(p=>L.circleMarker([p[1],p[2]],{radius:6,color:"#fff",weight:2,fillColor:"#22c55e",fillOpacity:1}).addTo(map).bindTooltip(p[0]));
+map.on("click",e=>{
+  const lat=e.latlng.lat.toFixed(4), lon=e.latlng.lng.toFixed(4);
+  const url="demo-weather.html?lat="+lat+"&lon="+lon+"&name="+encodeURIComponent("Point "+lat+", "+lon);
+  L.popup().setLatLng(e.latlng).setContent("<strong>"+lat+"°N, "+lon+"°E</strong><br/><a href='"+url+"'>Weather forecast for this point →</a>").openOn(map);
+});
+})();
+</script>
+</body></html>

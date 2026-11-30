@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Live demonstrations of AI and data for agriculture: weather model comparison, satellite imagery and vegetation indices for Dharwad and Karnataka." name="description"/><title>Demo Hub | iKrishi</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/favicon.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/></head><body id="top">
+<header class="header"><nav class="nav container"><a class="brand" href="index.html"><img alt="iKrishi logo" src="assets/ikrishi-logo.svg"/></a><button aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="menu"><a href="index.html#audiences">Who we work with</a><a href="demos.html">Demo Hub</a><a href="index.html#paths">Learning Paths</a><a href="index.html#training">Training &amp; FDPs</a><a href="index.html#publications">Publications</a><a href="index.html#about">About</a><a class="nav-cta" href="index.html#contact">Contact</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="container"><p class="eyebrow">Demo Hub</p><h1>AI for agriculture, in your browser</h1><p>Working demonstrations built on open data. Each one shows a method used in agricultural AI, and says plainly what it can and cannot tell you.</p></div></section>
+<section class="section"><div class="container">
+<div class="demo-grid">
+<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Weather forecast comparison</h3><p>Seven-day forecasts of rainfall and temperature from four global models (ECMWF IFS, NOAA GFS, DWD ICON and JMA) for Dharwad and other Karnataka districts. Where the models disagree, the forecast is less certain. Also shows the last 30 days of rainfall from ERA5 reanalysis.</p><a class="card-link" href="demo-weather.html">Open demo →</a></article>
+<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Satellite view of Dharwad</h3><p>Cloud-free Sentinel-2 imagery of Dharwad district, with a street-map overlay. Click anywhere to read the coordinates and open the weather forecast for that point.</p><a class="card-link" href="demo-satellite.html">Open demo →</a></article>
+<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Vegetation index tool</h3><p>Calculate NDVI from red and near-infrared reflectance. Upload a crop photograph to map plant greenness with visible-band indices, processed entirely in your browser.</p><a class="card-link" href="demo-vegetation.html">Open demo →</a></article>
+<article class="demo-card dev reveal" id="yield"><span class="status status-dev">In development</span><h3>Crop yield prediction</h3><p>A district-level model that estimates yield from satellite vegetation indices and seasonal weather. The approach is below; results will appear here once they are validated.</p></article>
+</div>
+
+<div class="two-col" style="margin-top:40px">
+<div class="list-card reveal"><h3>Crop yield prediction: the approach</h3><ul>
+<li><strong>Vegetation:</strong> Sentinel-2 NDVI time series over each growing season, summarised as peak NDVI, the date of the peak, and NDVI integrated over the season.</li>
+<li><strong>Weather:</strong> seasonal rainfall, dry spells and days above crop-specific heat thresholds.</li>
+<li><strong>Ground truth:</strong> published district-level crop statistics.</li>
+<li><strong>Models:</strong> regularised regression and gradient boosting, compared against a simple trend baseline.</li>
+<li><strong>Validation:</strong> leave-one-year-out testing, so the model is always judged on a season it has not seen.</li>
+</ul></div>
+<div class="list-card reveal"><h3>How to read these demos</h3><ul>
+<li>The demos use free, open data and run in your browser. Nothing you upload is sent to a server.</li>
+<li>They are for learning and exploration, not for operational farm decisions. For advisories, follow the India Meteorological Department and your local Krishi Vigyan Kendra.</li>
+<li>Institutions that want a demo adapted to their own data can <a href="index.html#contact" style="color:var(--green2);font-weight:800">get in touch</a>.</li>
+</ul></div>
+</div>
+
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><img alt="iKrishi" src="assets/ikrishi-logo.svg"/><p>Applied AI for agriculture and project-based AI education, from Dharwad.</p></div><div><h3>Demo Hub</h3><a href="demo-weather.html">Weather comparison</a><a href="demo-satellite.html">Satellite view</a><a href="demo-vegetation.html">Vegetation index tool</a><a href="demos.html">All demos</a></div><div><h3>Learning</h3><a href="course-math.html">Mathematics for AI</a><a href="course-ml.html">Machine Learning</a><a href="course-cv.html">Computer Vision</a><a href="course-genai.html">Generative AI</a></div><div><h3>Contact</h3><a href="mailto:info@ikrishi.in">info@ikrishi.in</a><a href="index.html">Home</a><a href="#top">Back to top</a></div></div><div class="container copy">© 2026 iKrishi. All rights reserved.</div></footer><script src="script.js"></script></body></html>
