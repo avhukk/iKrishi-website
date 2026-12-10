@@ -1,72 +1,440 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="iKrishi works at the interface of agriculture and AI: research on AI applications in farming, open demonstrations, and AI training for farmers, FPOs, faculty of agricultural sciences and students. Based in Dharwad, Karnataka." name="description"/><title>iKrishi | AI for Agriculture and AI Education</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/favicon.svg" rel="icon"/><link href="styles.css" rel="stylesheet"/></head><body id="top">
-<header class="header"><nav class="nav container"><a class="brand" href="index.html"><img alt="iKrishi logo" src="assets/ikrishi-logo.svg"/></a><button aria-label="Toggle navigation" class="nav-toggle">☰</button><div class="menu"><a href="#audiences">Who we work with</a><a href="demos.html">Demo Hub</a><a href="#paths">Learning Paths</a><a href="#training">Training &amp; FDPs</a><a href="#publications">Publications</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div></nav></header>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iKrishi</title>
+<meta name="claude:search" content="Website for iKrishi, an AI and computation research initiative in agricultural technology based in Dharwad. A short home page links to tabs for education and faculty development, field weather advisory, satellite imagery, analytics, IoT, research, about us with roadmap, partners and certificates, and contact. Clean green layout with an illustrated satellite view of farm fields, similar to an agritech company site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE  calm, credible research venture: plain words, lots of air, like EOS
+   IDEA   a satellite pass over Dharwad's patchwork of fields
+   PICTURE full-width aerial patchwork with an NDVI swath, orbit and weather pin
+   COLOUR white ground, deep crop-green bands, leaf green, monsoon-sun yellow accent
+   TYPE   Manrope 800 display + Manrope text
+   LAYOUT title across top, picture band beneath; tabs as pages; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1712);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4b5f56,#a9bdb2);--line:light-dark(#dfe8e2,#22352c);--soft:light-dark(#f2f7f3,#12221a);--deep:light-dark(#0f3b2a,#0f2e21);--leaf:light-dark(#23883b,#4cc163);--sun:#f4b52a;--onDeep:#eaf4ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--leaf)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn.p{background:var(--sun);color:#1b1404}.btn.g{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.on{background:#d9f3df;color:#145d27}.rs{background:#fff1cc;color:#6b4a00}.pl{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+section[data-tab]{display:none}section[data-tab].show{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--soft)}nav a[aria-current=page]{color:var(--ink);background:var(--soft)}
+@media(max-width:1080px){.hd{flex-wrap:wrap;gap:4px}nav{order:3;flex-basis:100%}}
+</style>
+<header><div class="hd">
+  <a class="logo" href="#home" aria-label="iKrishi home"><svg width="34" height="34" viewBox="0 0 110 110" aria-hidden="true"><g transform="translate(4 2)"><path d="M38 32 C25 10 41 0 59 7 C59 29 48 41 38 32Z" fill="#a3e635" transform="rotate(-20 48 20)"/><path d="M70 36 C58 13 77 3 94 14 C91 36 80 47 70 36Z" fill="#22c55e" transform="rotate(26 82 28)"/><path d="M29 65 C8 54 17 35 36 31 C51 47 45 68 29 65Z" fill="#facc15" transform="rotate(-38 30 49)"/><circle cx="58" cy="59" r="8" fill="currentColor"/><path d="M57 60 C58 75 51 90 36 103" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg><span>i<span style="color:#22a34a">Krishi</span></span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#education">Education &amp; FDPs</a><a href="#weather">Weather Advisory</a><a href="#satellite">Satellite Imagery</a><a href="#analytics">Analytics</a><a href="#iot">IoT</a><a href="#research">Research</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
 <main>
-
-<section class="hero"><div class="container hero-grid"><div class="reveal"><p class="eyebrow">iKrishi · Dharwad</p><h1>Applied AI research and training for agriculture.</h1><p class="hero-lead">iKrishi works with agricultural institutions, farmer producer organisations, and researchers and farmers who want to build AI tools for agriculture. We offer training, open demonstrations and joint research.</p><div class="hero-actions"><a class="btn btn-primary" href="demos.html">Explore the Demo Hub</a><a class="btn btn-secondary" href="#audiences">Who we work with</a></div><div class="pills"><span>Weather model comparison</span><span>Satellite imagery</span><span>Vegetation indices</span><span>Crop yield modelling</span></div></div>
-<div class="hero-card reveal"><p class="eyebrow">Demo Hub</p><h2>Try the tools in your browser</h2><div class="learning-preview">
-<p style="margin:0 0 10px"><span class="status status-live">Live</span> <strong>Weather forecast comparison</strong><br/><small>Four global weather models side by side for Karnataka districts.</small></p>
-<p style="margin:0 0 10px"><span class="status status-live">Live</span> <strong>Satellite view of Dharwad</strong><br/><small>Sentinel-2 cloud-free imagery with map overlays.</small></p>
-<p style="margin:0 0 10px"><span class="status status-live">Live</span> <strong>Vegetation index tool</strong><br/><small>NDVI calculator and a crop-photo greenness map.</small></p>
-<p style="margin:0"><span class="status status-dev">In development</span> <strong>Crop yield prediction</strong><br/><small>Satellite and weather features for district-level yield.</small></p>
-</div><a class="btn btn-primary" href="demos.html" style="margin-top:16px;width:100%">Open the Demo Hub →</a></div></div></section>
-
-<section class="section" id="audiences"><div class="container"><div class="section-head reveal"><p class="eyebrow">Who we work with</p><h2>Three groups, three kinds of work</h2><p>Each group needs something different from AI. Choose the one that fits you.</p></div><div class="app-grid">
-<article class="app-card aud-card reveal"><div class="icon">⌂</div><h3>Agricultural institutions</h3><p class="aud-who">Agricultural universities, colleges of agriculture, Krishi Vigyan Kendras and polytechnics.</p><ul><li>Faculty development programmes in machine learning, remote sensing and data analysis, from 1 day to a semester</li><li>Labs and exercises built on your own data: crop trials, weather records, field surveys</li><li>Help adding AI and data-science modules to existing courses</li></ul><a class="aud-cta" data-aud="Agricultural institution" href="https://forms.cloud.microsoft/r/SHBFzd6mUR" rel="noopener" target="_blank">Request a programme →</a></article>
-<article class="app-card aud-card reveal"><div class="icon">⚘</div><h3>Farmer producer organisations</h3><p class="aud-who">FPOs whose staff and board members want to use data and AI in their work.</p><ul><li>Practical sessions in Kannada and English: weather forecasts, satellite crop monitoring, crop photographs on a phone</li><li>Help organising members' records (plots, inputs, yields) so they can be analysed</li><li>What AI tools can and cannot do, so you can judge what vendors offer</li></ul><a class="aud-cta" data-aud="Farmer producer organisation" href="https://forms.cloud.microsoft/r/SHBFzd6mUR" rel="noopener" target="_blank">Ask about a session →</a></article>
-<article class="app-card aud-card reveal"><div class="icon">⌕</div><h3>Researchers and farmers in agritech</h3><p class="aud-who">Faculty, scientists, students and farmers who want to build or test AI tools for agriculture.</p><ul><li>Research collaboration on weather and climate data, satellite imagery and yield models</li><li>Methods support: study design, machine-learning models, statistics and reproducible code</li><li>Joint projects and papers, and field pilots with farmers willing to share data</li></ul><a class="aud-cta" data-aud="Researcher or faculty" href="https://forms.cloud.microsoft/r/SHBFzd6mUR" rel="noopener" target="_blank">Propose a collaboration →</a></article>
-</div></div></section>
-
-<section class="section" id="mission"><div class="container"><div class="section-head reveal"><p class="eyebrow">Our objectives</p><h2>Three things iKrishi sets out to do</h2></div><div class="app-grid">
-<article class="app-card reveal"><div class="icon">⇄</div><h3>Work at the interface of agriculture and AI</h3><p>Bring agricultural questions and AI methods together, so that tools are built around real farming problems rather than around the technology.</p></article>
-<article class="app-card reveal"><div class="icon">⌕</div><h3>Research AI applications in agriculture</h3><p>Study and publish how weather data, satellite imagery and machine learning can support decisions on crops, water and risk.</p></article>
-<article class="app-card reveal"><div class="icon">✿</div><h3>Train the agricultural workforce</h3><p>Train farmers, FPOs and faculty of agricultural sciences to use AI tools, with the aim of better decisions and better yields.</p></article>
-</div></div></section>
-
-<section class="section" id="applications" style="background:var(--soft)"><div class="container"><div class="section-head reveal"><p class="eyebrow">AI in agriculture</p><h2>Areas we work on</h2><p>Six areas where data and machine learning are being applied to farming. The Demo Hub has tools for three of them.</p></div><div class="app-grid">
-<article class="app-card reveal"><div class="icon">☁</div><h3>Weather and climate risk</h3><p>Comparing forecasts from several models to see where they agree, and planning sowing, spraying and irrigation around rainfall risk.</p></article>
-<article class="app-card reveal"><div class="icon">◐</div><h3>Crop monitoring from space</h3><p>Sentinel-2 and Landsat imagery, with indices such as NDVI, track crop vigour and stress across whole districts.</p></article>
-<article class="app-card reveal"><div class="icon">↗</div><h3>Yield estimation</h3><p>Models that combine vegetation indices, rainfall and temperature to estimate yield before harvest.</p></article>
-<article class="app-card reveal"><div class="icon">◉</div><h3>Pest and disease detection</h3><p>Computer vision on leaf and field photographs to flag likely pests and diseases early.</p></article>
-<article class="app-card reveal"><div class="icon">≈</div><h3>Soil and water</h3><p>Soil moisture estimation and irrigation scheduling from sensors, weather data and satellite products.</p></article>
-<article class="app-card reveal"><div class="icon">✦</div><h3>Advisory in local languages</h3><p>Speech, OCR and language models that could let farmers ask questions and get advice in Kannada.</p></article>
-</div></div></section>
-
-<section class="section" id="demo-hub"><div class="container"><div class="section-head reveal"><p class="eyebrow">Demo Hub</p><h2>Demonstrations on open data</h2><p>Each demo runs in the browser on open data, so students, faculty and farmers' organisations can see the method at work.</p></div><div class="demo-grid">
-<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Weather forecast comparison</h3><p>Seven-day forecasts from ECMWF, GFS, ICON and JMA for Dharwad and other Karnataka districts, with the spread between models and the past 30 days of observed-reanalysis rainfall.</p><a class="card-link" href="demo-weather.html">Open demo →</a></article>
-<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Satellite view of Dharwad</h3><p>Cloud-free Sentinel-2 imagery of the district, with a street-map overlay. Click any field to read its coordinates and open its weather forecast.</p><a class="card-link" href="demo-satellite.html">Open demo →</a></article>
-<article class="demo-card reveal"><span class="status status-live">Live</span><h3>Vegetation index tool</h3><p>Calculate NDVI from red and near-infrared reflectance, and map plant greenness in your own crop photograph with a visible-band index.</p><a class="card-link" href="demo-vegetation.html">Open demo →</a></article>
-<article class="demo-card dev reveal"><span class="status status-dev">In development</span><h3>Crop yield prediction</h3><p>District-level yield models using vegetation indices and weather. Results will be published here once they are validated.</p><a class="card-link" href="demos.html#yield">Read the approach →</a></article>
-</div></div></section>
-
-<section class="section" id="paths"><div class="container"><div class="section-head reveal"><p class="eyebrow">Learning paths</p><h2>Learning paths for students</h2><p>Structured paths for BCA, MCA and engineering students, each with weekly roadmaps, tools and portfolio projects.</p></div><div class="path-grid">
-<article class="path-card reveal"><div class="icon">π</div><span class="tag">Foundation</span><h3>Mathematics for AI</h3><p>Build the mathematical foundation needed for ML and DL.</p><ul><li>Calculus and optimization</li><li>Linear algebra and vectors</li><li>Gradient descent by hand</li></ul><div class="meta"><span>8 weeks</span><span>Beginner</span></div><a class="card-link" href="course-math.html">View full learning path →</a></article>
-<article class="path-card reveal"><div class="icon">⌘</div><span class="tag">Core</span><h3>Machine Learning Foundations</h3><p>Implement classical ML models and evaluate them properly.</p><ul><li>Python, NumPy, Pandas</li><li>Regression and classification</li><li>R and MATLAB exposure</li></ul><div class="meta"><span>10 weeks</span><span>Project-based</span></div><a class="card-link" href="course-ml.html">View full learning path →</a></article>
-<article class="path-card reveal"><div class="icon">◉</div><span class="tag">Specialization</span><h3>Computer Vision Engineer</h3><p>Image processing and object detection, applied to traffic video.</p><ul><li>OpenCV and image processing</li><li>CNNs and YOLO</li><li>Traffic monitoring capstone</li></ul><div class="meta"><span>12 weeks</span><span>Hands-on</span></div><a class="card-link" href="course-cv.html">View full learning path →</a></article>
-<article class="path-card reveal"><div class="icon">✦</div><span class="tag">Specialization</span><h3>Generative AI Engineer</h3><p>Build LLM apps, RAG systems and AI agents.</p><ul><li>Prompt engineering</li><li>Vector databases and RAG</li><li>AI agents and deployment</li></ul><div class="meta"><span>12 weeks</span><span>Applications</span></div><a class="card-link" href="course-genai.html">View full learning path →</a></article>
-</div></div></section>
-
-<section class="programs section" id="training"><div class="container"><div class="section-head reveal"><p class="eyebrow">Training and faculty development</p><h2>Training for farmers, FPOs, faculty and students</h2><p>Theory first, then hands-on work on real data, using the institution's own domain problems wherever possible.</p></div>
-<div class="program-grid">
-<article class="program-card reveal"><img alt="Addressing participants at the University of Agricultural Sciences, Dharwad" src="assets/addressing-gathering.jpg"/><h3>Machine learning for faculty and postgraduates</h3><p>University of Agricultural Sciences, Dharwad, December 2025 – March 2026. Supervised and unsupervised learning, hands-on Python, MATLAB workflows, crop-yield prediction and satellite imagery.</p></article>
-<article class="program-card reveal"><img alt="Felicitation at the University of Agricultural Sciences, Dharwad" src="assets/felicitation-2.jpg"/><h3>AI skills for agricultural professionals</h3><p>Sessions on core ML concepts, including decision trees, Gini impurity and entropy, for agricultural professionals.</p></article>
-<article class="program-card reveal"><img alt="Programme recognition" src="assets/felicitation-1.jpg"/><h3>Recognition</h3><p>A certificate of appreciation was issued by the programme coordinator for the faculty and postgraduate programme.</p></article>
+<!-- ================= HOME ================= -->
+<section data-tab="home">
+<style>
+.hero{background:var(--deep);color:var(--onDeep)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding-bottom:28px}
+.hero h1{color:#fff;margin:0}.hero p{color:#c4dccd;font-size:18px;margin:0 0 18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.scene{position:relative;height:clamp(240px,34vw,420px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sat{animation:fly 22s linear infinite}
+@keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(1360px)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px max(5vw,16px);background:#0a2a1d;color:#c4dccd;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:700px){.hero .top{grid-template-columns:1fr}}
+</style>
+<div class="hero">
+  <div class="band wrap top">
+    <h1>AI and Computation Research for Agriculture, Built for Farmers</h1>
+    <div>
+      <p>iKrishi researches how AI, satellite data and weather models can give farmers better decisions in the field. We start by building a research community with agricultural universities.</p>
+      <div class="cta"><a class="btn p" href="#education">See Current Programmes</a><a class="btn g" href="#roadmap">Our Roadmap</a></div>
+    </div>
+  </div>
+  <div class="scene"><svg id="fields" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated satellite view of farm fields with a vegetation index swath and a weather point"></svg></div>
+  <div class="legend"><span><i style="background:#3f8f3a"></i>Fields from space</span><span><i style="background:linear-gradient(90deg,#d7372f,#f4d03f,#1a9850)"></i>Vegetation index (NDVI)</span><span><i style="background:#f4b52a;border-radius:50%"></i>Field-level weather point</span></div>
 </div>
-<div class="two-col" style="margin-top:26px">
-<div class="list-card reveal"><h3>Who we train</h3><ul><li><strong>Farmers and FPOs:</strong> practical sessions, in Kannada, on reading weather forecasts, satellite crop monitoring and phone-based crop photographs</li><li><strong>Faculty of agricultural sciences:</strong> faculty development programmes in machine learning and remote sensing</li><li><strong>Students:</strong> the project-based learning paths above</li></ul><h3 style="margin-top:22px">FDP and training topics offered</h3><ul><li>Machine learning for agricultural and life sciences</li><li>Calculus and linear algebra for machine learning</li><li>Mathematical rigour for data science: statistics, design of experiments, uncertainty</li><li>Deep learning with images and signals</li><li>Satellite imagery and vegetation indices for agriculture</li><li>Generative AI for teaching and research</li></ul></div>
-<div class="list-card reveal"><h3>Formats</h3><ul><li>1–5 day faculty development programmes, on campus or online</li><li>Semester-long programmes for faculty and postgraduates</li><li>Hands-on labs in Python and MATLAB</li><li>Capstone projects on the institution's own data</li></ul><p style="margin-top:16px"><a class="btn btn-primary" href="#contact">Request a programme</a></p></div>
-</div></div></section>
 
-<section class="section" id="publications" style="background:var(--soft)"><div class="container"><div class="section-head reveal"><p class="eyebrow">Research</p><h2>Publications and talks</h2></div>
-<div class="reveal" style="max-width:860px;margin:auto">
-<div class="pub"><strong>A tribological characterisation of Ti-48Al-2Cr-2Nb and Ti-6Al-4V alloys with dry, flood, and MQL lubricants</strong><span>A. V. Hukkerikar, P. J. Arrazola, P. Aristimuño, S. Norgren, A. Morandeau, D. Joly. CIRP Journal of Manufacturing Science and Technology 41 (2023) 501–523.</span><a href="https://doi.org/10.1016/j.cirpj.2022.11.016" rel="noopener" target="_blank">doi:10.1016/j.cirpj.2022.11.016 →</a></div>
-<!-- Add the UAS Dharwad conference paper and new journal papers here, in the same format, once their details are confirmed. -->
-<div class="pub"><strong>Lead Speaker, National Conference on Next-Gen Farming: Artificial Intelligence, Automation and Digital Transformation</strong><span>University of Agricultural Sciences, Dharwad, with the Dr. S. V. Patil Foundation and INSAIT. Farmers Knowledge Centre, UAS Dharwad, 7–9 May 2026.</span><a href="assets/certificate-nextgen-farming-uas-2026.jpg" rel="noopener" target="_blank">View certificate of appreciation →</a></div>
-<div class="pub"><strong>Invited speaker, AI Day for Startups – Hubli</strong><span>Google for Startups with Deshpande Startups, 27 April 2024.</span></div>
-</div></div></section>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:16px;margin-top:26px}
+.vc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:var(--bg);transition:transform .2s}
+.vc:hover{transform:translateY(-3px);border-color:var(--leaf)}
+.vc .th{height:120px;background:var(--deep)}.vc .th svg{width:100%;height:100%;display:block}
+.vc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vc h3{margin:0;font-size:18px}.vc p{color:var(--mut);font-size:15px;margin:0;flex:1}
+.vc .go{font-weight:700;color:var(--leaf);font-size:15px}
+.vc .pill{align-self:flex-start}
+</style>
+<div class="band wrap">
+  <h2>What We Do</h2>
+  <p class="lead">Open a vertical to see its programmes, research and demos.</p>
+  <div class="vgrid" id="vgrid"></div>
+</div>
+<style>
+.strip{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:28px;padding-bottom:28px}
+.strip span{color:var(--mut);font-size:15px}.strip img{width:64px;height:64px;border-radius:50%;display:block}
+.strip a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+</style>
+<div class="band wrap strip"><span>Trusted by</span>
+  <a href="#about"><img src="assets/logo-uas-dharwad.png" alt="" width="64" height="64">University of Agricultural Sciences, Dharwad</a>
+  <a href="#about"><img src="assets/logo-svpatil-foundation.png" alt="" width="64" height="64">Dr. S. V. Patil Foundation</a>
+</div>
+</section>
 
-<section class="section" id="about"><div class="container about-grid"><div class="about-photo reveal"><img alt="Dr. Abhishek V. Hukkerikar addressing participants during AI training" src="assets/addressing-gathering.jpg"/></div><div class="about-copy reveal"><p class="eyebrow">About the founder</p><h2>Dr. Abhishek V. Hukkerikar</h2><p>Abhishek holds a PhD from Mondragon University, Spain, on machining and tribology of titanium alloys, carried out as an industrial doctorate with Sandvik Coromant, and an MSc in metallurgical engineering from RWTH Aachen, Germany.</p><p>Since 2023 he has worked in applied AI: as Head of R&amp;D at ThirdEye Data, and now as Project Manager of a Generative AI programme covering OCR, speech and language models. He founded iKrishi to make AI practical for agriculture and to teach it from first principles.</p><p class="quote">iKrishi's work has three parts: applied AI research for agriculture, open demonstrations of the methods, and teaching machine learning from first principles.</p></div></div></section>
+<!-- ================= VERTICAL PAGES (shared look) ================= -->
+<style>
+.vh{background:var(--deep);color:var(--onDeep)}
+.vh .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.vh h1{color:#fff;margin:10px 0 12px}.vh p{color:#c4dccd;font-size:18px;margin:0}
+.vh .art{height:clamp(170px,22vw,240px);border-radius:16px;overflow:hidden;background:#0a2a1d}.vh .art svg{width:100%;height:100%;display:block}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cols h3{font-size:18px}.cols ul{margin:0;padding-left:1.1em;color:var(--mut)}.cols li{margin-bottom:6px}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.note{background:var(--soft);border-radius:14px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.note p{margin:0}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photos figure{margin:0}.photos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.photos figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.demo{display:inline-block;margin-top:6px;font-weight:700}
+.ph1{margin:0}.ph1 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}.ph1 figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:600px){.photos{grid-template-columns:1fr}}
+@media(max-width:700px){.vh .in,.cols{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;width:7em}}
+</style>
 
-<section class="community" id="contact"><div class="container community-card reveal"><div><p class="eyebrow">Get in touch</p><h2>Join the waitlist, request a programme or propose a collaboration.</h2><p>Use the form for course updates, faculty development programmes, demo requests or research collaboration.</p><p class="privacy-note">Your details are collected through Microsoft Forms and used only to reply to you and for iKrishi updates. You can request removal anytime by emailing ikrishi@zohomail.in.</p></div><div class="signup enquiry-panel"><h3>Send us an enquiry</h3><p>The enquiry form opens in Microsoft Forms in a new tab and takes about two minutes. Tell us who you are, what you are looking for, and how to reach you.</p><a class="btn btn-primary" href="https://forms.cloud.microsoft/r/SHBFzd6mUR" rel="noopener" target="_blank">Open the enquiry form ↗</a><p class="enquiry-alt">Prefer email? Write to <a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a>.</p></div></div></section>
+<section data-tab="education">
+<div class="vh band"><div class="wrap in"><div><span class="pill on">Active Vertical</span><h1>Education and Faculty Development in AI for Agriculture</h1><p>Hands-on programmes that give agricultural faculty and postgraduates the tools to run their own AI research.</p></div><div class="art" data-art="edu"></div></div></div>
+<div class="band wrap">
+  <div class="cols">
+    <div><h3>Flagship Programme</h3><p>Machine learning for faculty and postgraduates at the University of Agricultural Sciences, Dharwad, December 2025 to March 2026: supervised and unsupervised learning, Python and MATLAB, crop-yield prediction and satellite imagery.</p></div>
+    <div><h3>Formats</h3><ul><li>1 to 5 day FDPs, on campus or online</li><li>Semester-long programmes</li><li>Python, R and MATLAB labs</li><li>Capstone projects on institutional data</li></ul></div>
+    <figure class="ph1"><img src="assets/addressing-gathering.jpg" alt="Machine learning session at UAS Dharwad" loading="lazy"><figcaption>Machine learning session, UAS Dharwad</figcaption></figure>
+  </div>
+</div>
+<div class="band wrap" style="padding-top:0">
+  <h2>Programme Topics</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Topic</th><th>Who It Suits</th><th>Typical Length</th></tr></thead><tbody id="topics"></tbody></table></div>
+</div>
+
+</section>
+
+<section data-tab="weather">
+<div class="vh band"><div class="wrap in"><div><span class="pill rs">Research Stage</span><h1>Field-Based Weather Advisory</h1><p>Our first research focus. We compare global forecast models against observed rainfall to find which one a farmer in each district can trust, and how far ahead.</p></div><div class="art" data-art="wx"></div></div></div>
+<div class="band wrap">
+  <div class="cols">
+    <div><h3>What We Study</h3><ul><li>Seven-day forecasts from ECMWF, GFS, ICON and JMA</li><li>Accuracy against observed rainfall, district by district</li><li>Turning forecasts into simple field advice: sow, spray, irrigate, wait</li></ul></div>
+    <div><h3>Live Demo</h3><p>A working model comparison for Dharwad and other Karnataka districts, with 30 days of observed rainfall alongside the forecasts.</p><span class="pill on">Live</span><br><a class="demo" href="demo-weather.html">Open the Weather Comparison</a></div>
+    <div><h3>What Comes Out of It</h3><p>Peer-reviewed publications, an open method others can repeat, and later an advisory service tested with farmer groups.</p></div>
+  </div>
+</div>
+</section>
+
+<section data-tab="satellite">
+<div class="vh band"><div class="wrap in"><div><span class="pill pl">Planned Vertical</span><h1>Satellite Imagery</h1><p>Crop monitoring from space using free Sentinel-2 imagery: field health, sowing progress and stress, without visiting every plot.</p></div><div class="art" data-art="sat"></div></div></div>
+<div class="band wrap"><div class="cols">
+  <div><h3>Early Demos</h3><ul><li>Cloud-free Sentinel-2 view of Dharwad with a map overlay</li><li>Click any field for its coordinates and weather forecast</li><li>NDVI calculator and a greenness map for crop photos</li></ul><a class="demo" href="demo-satellite.html">Open the Satellite View</a><br><a class="demo" href="demo-vegetation.html">Open the Vegetation Index Tool</a></div>
+  <div><h3>Where It Is Going</h3><p>Season-long vegetation index tracking at field level, linked to the weather advisory so farmers see both crop condition and the coming week.</p></div>
+  <div><h3>Who It Serves</h3><p>FPOs monitoring member fields, researchers needing processed imagery, and institutions teaching remote sensing.</p></div>
+</div></div>
+</section>
+
+<section data-tab="analytics">
+<div class="vh band"><div class="wrap in"><div><span class="pill pl">Planned Vertical</span><h1>Analytics</h1><p>Models that turn weather, satellite and field records into numbers farmers and planners can act on, starting with crop yield.</p></div><div class="art" data-art="an"></div></div></div>
+<div class="band wrap"><div class="cols">
+  <div><h3>In Development</h3><p>District-level crop yield models. Results will be published only after validation against recorded yields.</p><span class="pill rs">In Development</span></div>
+  <div><h3>Next Areas</h3><ul><li>Pest and disease risk from weather patterns</li><li>Soil and water indicators</li><li>Organising FPO member records for analysis</li></ul></div>
+  <div><h3>Principle</h3><p>Every model is explained, tested against real outcomes and published before it is offered as a service.</p></div>
+</div></div>
+</section>
+
+<section data-tab="iot">
+<div class="vh band"><div class="wrap in"><div><span class="pill pl">Planned Vertical</span><h1>IoT Applications</h1><p>Low-cost field sensors for soil moisture, rainfall and temperature, giving the weather and crop models the ground truth they need.</p></div><div class="art" data-art="iot"></div></div></div>
+<div class="band wrap"><div class="cols">
+  <div><h3>Why Sensors</h3><p>Forecasts and satellite images are only as good as the field data used to check them. A few well-placed sensors make every other vertical more accurate.</p></div>
+  <div><h3>First Uses</h3><ul><li>Rainfall and temperature for weather model validation</li><li>Soil moisture for irrigation timing</li><li>Teaching kits for agricultural colleges</li></ul></div>
+  <div><h3>How It Fits</h3><p>Sensor readings feed the weather advisory and analytics verticals, closing the loop between forecasts, satellite views and what actually happened in the field.</p></div>
+</div></div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section data-tab="research">
+<div class="vh band"><div class="wrap in"><div><h1>Research, Talks and Publications</h1><p>What we are studying, where we have spoken, and what we have published.</p></div><div class="art" data-art="res"></div></div></div>
+<div class="band wrap">
+  <h2>Research Agenda</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Theme</th><th>Status</th><th>Output</th></tr></thead><tbody id="agenda"></tbody></table></div>
+</div>
+<div class="band wrap" style="padding-top:0">
+  <h2>Talks</h2>
+  <div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><h3>Lead Speaker, May 2026</h3><p>National Conference on Next-Gen Farming: Artificial Intelligence, Automation and Digital Transformation, UAS Dharwad, with the Dr. S. V. Patil Foundation and INSAIT, Farmers Knowledge Centre, 7 to 9 May 2026.</p></div>
+    <div><h3>Invited Speaker, April 2024</h3><p>AI Day for Startups, Hubli, by Google for Startups with Deshpande Startups, 27 April 2024.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-tab="about">
+<div class="vh band"><div class="wrap in"><div><h1>About iKrishi</h1><p>An AI and computation research initiative in agricultural technology, based in Dharwad, Karnataka. Active since February 2026.</p></div><div class="art" data-art="res"></div></div></div>
+<style>
+.vm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.vm h3{color:var(--leaf);font-size:16px;margin-bottom:6px}
+.vm p{font-size:20px;font-weight:600;line-height:1.45;color:var(--ink)}
+@media(max-width:700px){.vm{grid-template-columns:1fr}}
+</style>
+<div class="band wrap vm">
+  <div><h3>Vision</h3><p>AI and computation research in agricultural technology, with one aim: real benefit for the end user, the farmer.</p></div>
+  <div><h3>Mission</h3><p>Build a research ecosystem with agricultural universities, publish openly, test ideas in the field, and turn proven research into services.</p></div>
+</div>
+
+<style>
+.road{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.step{padding:0 22px 0 0;position:relative}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);border:3px solid var(--line);color:var(--mut);position:relative;z-index:1}
+.step.now .dot{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.step::before{content:"";position:absolute;left:44px;right:0;top:20px;height:4px;background:var(--line)}
+.step.now::before{background:linear-gradient(90deg,var(--leaf),var(--line))}
+.step:last-child::before{display:none}
+.step h3{margin:16px 0 6px}.step p{color:var(--mut);margin:0 0 10px}
+@media(max-width:700px){.steps{grid-template-columns:1fr;gap:26px}.step::before{display:none}}
+</style>
+<div class="road band" id="roadmap"><div class="wrap">
+  <h2>Three Steps from Classroom to Field</h2>
+  <p class="lead">Each step builds on the one before. We publish what we learn at every stage.</p>
+  <div class="steps">
+    <div class="step now"><div class="dot">1</div><h3>Establish a Research Ecosystem</h3><p>Faculty development programmes in AI with the University of Agricultural Sciences, Dharwad.</p><span class="pill on">In Progress</span></div>
+    <div class="step"><div class="dot">2</div><h3>Research Publications</h3><p>First research focus: field-based weather advisory, comparing global forecast models for Karnataka districts.</p><span class="pill rs">Research Stage</span></div>
+    <div class="step"><div class="dot">3</div><h3>Expand and Commercialise</h3><p>Satellite imagery, analytics and IoT, offered as services once the research holds up in the field.</p><span class="pill pl">Planned</span></div>
+  </div>
+</div></div>
+
+<style>
+.who{background:var(--deep);color:var(--onDeep)}
+.who h2{color:#fff}.who .lead{color:#c4dccd}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.wg>div{background:#0a2a1d;border-radius:16px;padding:24px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center}
+.wg img{width:112px;height:112px;border-radius:50%;background:#fff;display:block}
+.wg h3{color:#fff;font-size:19px}.wg p{color:#c4dccd;font-size:15px;margin:0}
+.sel{margin-top:26px}.sel p{color:#c4dccd;margin:0;max-width:75ch}.sel b{color:#fff}.sel a{color:var(--sun)}
+@media(max-width:820px){.wg{grid-template-columns:1fr}}
+@media(max-width:420px){.wg>div{grid-template-columns:1fr}}
+</style>
+<div class="who band"><div class="wrap">
+  <h2>Our Collaborations</h2>
+  <p class="lead">Our programmes and research are built with the University of Agricultural Sciences, Dharwad, and its Dr. S. V. Patil Foundation.</p>
+  <div class="wg">
+    <div><img src="assets/logo-uas-dharwad.png" alt="University of Agricultural Sciences, Dharwad logo" width="112" height="112"><div><h3>University of Agricultural Sciences, Dharwad</h3><p>Machine learning programme for faculty and postgraduates (Dec 2025 – Mar 2026), and lead talk at the National Conference on Next-Gen Farming (May 2026).</p></div></div>
+    <div><img src="assets/logo-svpatil-foundation.png" alt="Dr. S. V. Patil Foundation, UAS Dharwad logo" width="112" height="112"><div><h3>Dr. S. V. Patil Foundation, UAS Dharwad</h3><p>Training programme on AI skills for agricultural professionals (Feb 2026), and co-organiser of the Next-Gen Farming conference.</p></div></div>
+  </div>
+  <div class="sel"><p><b>How we choose collaborations.</b> Every project we take on has to pass one test: will it reach a farmer's field? Universities, research labs and farmer organisations who hold the same standard can reach us through the <a href="#contact">contact page</a>.</p></div>
+</div></div>
+
+<style>
+.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.fd img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.cert{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.cert button{all:unset;cursor:zoom-in;display:block;background:var(--soft);aspect-ratio:4/3;overflow:hidden}
+.cert button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.cert img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cert .ph{height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font-weight:700;border:2px dashed var(--line)}
+.cert div.t{padding:16px 18px}.cert h3{font-size:17px;margin:0 0 6px}.cert p{color:var(--mut);font-size:15px;margin:0}
+.lb{position:fixed;inset:0;background:rgba(5,15,10,.88);display:none;place-items:center;z-index:20;padding:16px}
+.lb.open{display:grid}.lb img{max-width:min(100%,900px);max-height:86vh;border-radius:8px;background:#fff}
+.lb button{position:absolute;top:14px;right:14px;min-height:44px;min-width:44px;border-radius:999px;border:0;background:#fff;color:#111;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+@media(max-width:700px){.fd{grid-template-columns:1fr}}
+</style>
+<div class="band wrap fd">
+  <img src="assets/felicitation-1.jpg" alt="Dr. Abhishek V. Hukkerikar being felicitated at UAS Dharwad" loading="lazy">
+  <div>
+    <h2>Founder</h2>
+    <p><b>Dr. Abhishek V. Hukkerikar</b></p>
+    <p>Abhishek is an AI researcher and educator. He founded iKrishi to bring machine learning, satellite data and weather models to agriculture, and to the farmers who depend on it.</p>
+    <p>He has worked in applied AI since 2023: as Head of R&amp;D at ThirdEye Data, and now as Project Manager of a Generative AI programme building OCR, speech and language models. He is also an empanelled trainer with the Boston Institute of Analytics for Data Science and AI, Generative AI and Agentic AI.</p>
+    <p>At the University of Agricultural Sciences, Dharwad, he has trained faculty and postgraduates in machine learning and was lead speaker at the National Conference on Next-Gen Farming in 2026. He holds a PhD from Mondragon University, Spain, and an MSc from RWTH Aachen, Germany.</p>
+  </div>
+</div>
+
+<div class="band wrap" style="padding-top:0">
+  <h2>Certificates and Recognition</h2>
+  <div class="certs">
+    <article class="cert"><button type="button" data-full="assets/certificate-nextgen-farming-uas-2026.jpg" aria-label="View the Next-Gen Farming certificate full size"><img src="assets/certificate-nextgen-farming-uas-2026.jpg" alt="Certificate of Appreciation, National Conference on Next-Gen Farming, UAS Dharwad" loading="lazy"></button>
+      <div class="t"><h3>Lead Speaker, National Conference on Next-Gen Farming</h3><p>Certificate of Appreciation. University of Agricultural Sciences, Dharwad, with the Dr. S. V. Patil Foundation and INSAIT, Farmers Knowledge Centre, 7–9 May 2026.</p></div></article>
+    <article class="cert"><button type="button" data-full="assets/invitation-nextgen-farming-uas-2026.jpg" aria-label="View the speaker invitation letter full size"><img src="assets/invitation-nextgen-farming-uas-2026.jpg" alt="Speaker invitation letter from the Department of Agricultural Meteorology, UAS Dharwad" loading="lazy"></button>
+      <div class="t"><h3>Speaker Invitation, Next-Gen Farming Conference</h3><p>Letter from the Department of Agricultural Meteorology, UAS Dharwad, 28 April 2026, for the technical session on AI-driven genomic selection for predictive breeding, 8 May 2026.</p></div></article>
+    <article class="cert"><button type="button" data-full="assets/certificate-nase-2025-uas.jpg" aria-label="View the National Agri-Startup Expo certificate full size"><img src="assets/certificate-nase-2025-uas.jpg" alt="Certificate, National Agri-Startup Expo 2025, UAS Dharwad" loading="lazy"></button>
+      <div class="t"><h3>Exhibitor, National Agri-Startup Expo (NASE 2025)</h3><p>iKrishi exhibited at the expo organised by KRISHIK Agri Business Incubator, University of Agricultural Sciences, Dharwad, under the RKVY Innovation and Agri-Entrepreneurship Programme, 5–6 December 2025.</p></div></article>
+    <article class="cert"><button type="button" data-full="assets/felicitation-2.jpg" aria-label="View the felicitation photo full size"><img src="assets/felicitation-2.jpg" alt="Felicitation at the AI skills training programme" loading="lazy"></button>
+      <div class="t"><h3>Felicitation, AI Skills for Agricultural Professionals</h3><p>Dr. S. V. Patil Foundation, UAS Dharwad, Department of Agronomy, College of Agriculture, Dharwad, 18 February 2026.</p></div></article>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate"><img id="lbImg" alt=""><button type="button" id="lbClose">Close</button></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section data-tab="contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px}
+.mail{font-size:22px;font-weight:800;word-break:break-all}
+@media(max-width:700px){.ct{grid-template-columns:1fr}}
+</style>
+<div class="vh band"><div class="wrap"><h1>Contact Us</h1><p>For programmes, research collaborations and demos, write to us directly.</p></div></div>
+<div class="band wrap ct">
+  <div class="card">
+    <h3>Write to Us</h3>
+    <p class="mail"><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a></p>
+    <p>Dharwad, Karnataka</p>
+    <a class="btn p" id="formBtn" href="#contact">Fill the Enquiry Form</a>
+    <p style="font-size:14px;color:var(--mut);margin-top:10px">Takes about two minutes.</p>
+  </div>
+  <div class="card">
+    <h3>Your Details</h3>
+    <p>The enquiry form runs on Microsoft Forms. Your details are used only to reply to you and for iKrishi updates.</p>
+    <p>To have them removed, email <a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a>.</p>
+  </div>
+</div>
+</section>
 </main>
-<footer class="footer"><div class="container footer-grid"><div><img alt="iKrishi" src="assets/ikrishi-logo.svg"/><p>Training, demonstrations and research in applied AI for agriculture, from Dharwad.</p></div><div><h3>Demo Hub</h3><a href="demo-weather.html">Weather comparison</a><a href="demo-satellite.html">Satellite view</a><a href="demo-vegetation.html">Vegetation index tool</a><a href="demos.html">All demos</a></div><div><h3>Learning</h3><a href="course-math.html">Mathematics for AI</a><a href="course-ml.html">Machine Learning</a><a href="course-cv.html">Computer Vision</a><a href="course-genai.html">Generative AI</a></div><div><h3>Contact</h3><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a><a href="#training">Training &amp; FDPs</a><a href="#top">Back to top</a></div></div><div class="container copy">© 2026 iKrishi. All rights reserved.</div></footer><script src="script.js"></script></body></html>
+
+<style>
+footer{background:#08201a;color:#a9c4b5;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{color:#a9c4b5;text-decoration:none;display:block;padding:3px 0}footer a:hover{color:#fff}
+.cp{border-top:1px solid #1c3a2e;margin-top:30px;padding-top:18px;font-size:14px}
+@media(max-width:700px){.fg{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="fg">
+    <div><h4>iKrishi</h4><p style="margin:0">AI and computation research in agricultural technology, Dharwad.</p></div>
+    <div><h4>Verticals</h4><a href="#education">Education &amp; FDPs</a><a href="#weather">Weather Advisory</a><a href="#satellite">Satellite Imagery</a><a href="#analytics">Analytics</a><a href="#iot">IoT</a></div>
+    <div><h4>Research</h4><a href="#research">Publications</a><a href="#research">Talks</a></div>
+    <div><h4>About</h4><a href="#about">About Us</a><a href="#roadmap">Roadmap</a><a href="#about">Certificates</a></div>
+    <div><h4>Contact</h4><a href="#contact">Enquiry Form</a><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a></div>
+  </div>
+  <div class="cp">© 2026 iKrishi, Dharwad</div>
+</div></footer>
+
+<script>
+{
+/* Microsoft Forms enquiry link */
+const FORM_URL = 'https://forms.cloud.microsoft/r/SHBFzd6mUR';
+if (FORM_URL) { const b = document.getElementById('formBtn'); b.href = FORM_URL; b.target = '_blank'; b.rel = 'noopener'; }
+
+const NS = 'http://www.w3.org/2000/svg';
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* Hero: patchwork fields */
+const f = document.getElementById('fields');
+const greens = ['#2f6b2c','#3f8f3a','#5aa84a','#7cb35a','#a7c46a','#c9b86a','#b8925a','#8a6a3e'];
+const ndvi = ['#1a9850','#66bd63','#a6d96a','#d9ef8b','#fee08b','#fdae61','#d7372f'];
+let base = '', swath = '';
+const cw = 92, ch = 70;
+for (let r = 0; r < 7; r++) for (let c = 0; c < 15; c++) {
+  const x = c * cw - 40 + (r % 2) * 30, y = r * ch - 20, j = () => (rnd() - .5) * 22;
+  const pts = [[x+j(),y+j()],[x+cw+j(),y+j()],[x+cw+j(),y+ch+j()],[x+j(),y+ch+j()]].map(p => p.join(',')).join(' ');
+  const g = greens[Math.floor(rnd() * greens.length)], n = ndvi[Math.floor(rnd() * rnd() * ndvi.length)];
+  base += `<polygon points="${pts}" fill="${g}" stroke="#1f3d22" stroke-width="2"/>`;
+  if (r % 3 === 1) base += `<path d="M${x+10} ${y+ch/2} h${cw-20}" stroke="#ffffff" stroke-opacity=".08" stroke-width="10"/>`;
+  swath += `<polygon points="${pts}" fill="${n}" stroke="#123" stroke-opacity=".5" stroke-width="2"/>`;
+}
+f.innerHTML = `<defs><clipPath id="sw"><polygon points="560,0 820,0 700,420 440,420"/></clipPath>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3b2a" stop-opacity=".55"/><stop offset=".35" stop-color="#0f3b2a" stop-opacity="0"/></linearGradient></defs>
+<rect width="1200" height="420" fill="#2a4d2a"/>${base}
+<path d="M-20 300 C 200 250, 380 340, 640 280 S 1000 230, 1220 270" fill="none" stroke="#6b8fa8" stroke-width="14" stroke-linecap="round"/>
+<path d="M-20 300 C 200 250, 380 340, 640 280 S 1000 230, 1220 270" fill="none" stroke="#9cc3da" stroke-width="5"/>
+<g clip-path="url(#sw)" opacity=".92">${swath}</g>
+<polygon points="560,0 820,0 700,420 440,420" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"/>
+<rect width="1200" height="420" fill="url(#haze)"/>
+<g transform="translate(905 175)"><circle r="46" fill="#f4b52a" opacity=".18"/><circle r="26" fill="#f4b52a" opacity=".3"/><circle r="10" fill="#f4b52a" stroke="#fff" stroke-width="3"/>
+<g transform="translate(-30 -92)"><ellipse cx="30" cy="28" rx="34" ry="16" fill="#fff" opacity=".95"/><circle cx="18" cy="20" r="14" fill="#fff"/><circle cx="38" cy="16" r="18" fill="#fff"/>${[8,24,40,54].map(x=>`<path d="M${x} 48 l-5 12" stroke="#9cc3da" stroke-width="3" stroke-linecap="round"/>`).join('')}</g></g>
+<g class="sat"><g transform="translate(0 40)"><path d="M0 0 L1200 0" stroke="#fff" stroke-opacity="0"/><rect x="-14" y="-9" width="28" height="18" rx="3" fill="#dfe6ea"/><rect x="-14" y="-9" width="28" height="7" rx="3" fill="#fff"/><rect x="-60" y="-6" width="40" height="12" fill="#2c5d8a" stroke="#cfe" stroke-width="1"/><rect x="20" y="-6" width="40" height="12" fill="#2c5d8a" stroke="#cfe" stroke-width="1"/><path d="M-20 0h6M14 0h6" stroke="#cfe" stroke-width="2"/></g></g>`;
+
+/* Vertical card thumbnails and page art */
+const art = {
+  edu: `<rect width="400" height="200" fill="#0a2a1d"/><rect x="70" y="40" width="260" height="120" rx="8" fill="#123d2b" stroke="#2f7a48" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<rect x="${100+i*36}" y="${135-[20,34,28,48,58,72][i]}" width="22" height="${[20,34,28,48,58,72][i]}" rx="3" fill="${i==5?'#f4b52a':'#4cc163'}"/>`).join('')}<path d="M95 135h220" stroke="#8fe39f" stroke-width="2"/><rect x="150" y="160" width="100" height="12" rx="3" fill="#2f7a48"/>`,
+  wx: `<rect width="400" height="200" fill="#0a2a1d"/>${['#9cc3da','#4cc163','#f4b52a','#e98a5f'].map((c,k)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${[0,1,2,3,4,5,6].map(i=>`${50+i*50},${130-Math.sin(i*.9+k*.7)*28-k*6}`).join(' ')}"/>`).join('')}${[0,1,2,3,4,5,6].map(i=>`<rect x="${42+i*50}" y="${170-[10,26,8,40,18,4,22][i]}" width="16" height="${[10,26,8,40,18,4,22][i]}" fill="#3e6d86"/>`).join('')}<g transform="translate(300 30)"><ellipse cx="30" cy="22" rx="30" ry="13" fill="#fff"/><circle cx="20" cy="15" r="12" fill="#fff"/><circle cx="38" cy="12" r="15" fill="#fff"/></g>`,
+  sat: `<rect width="400" height="200" fill="#1f3d22"/>${[...Array(40)].map((_,i)=>`<rect x="${(i%10)*42-6}" y="${Math.floor(i/10)*52-4}" width="40" height="50" fill="${ndvi[(i*7+3)%7]}" opacity=".85"/>`).join('')}<g transform="translate(300 40) rotate(-20)"><rect x="-12" y="-8" width="24" height="16" rx="3" fill="#fff"/><rect x="-50" y="-5" width="34" height="10" fill="#2c5d8a"/><rect x="16" y="-5" width="34" height="10" fill="#2c5d8a"/></g>`,
+  an: `<rect width="400" height="200" fill="#0a2a1d"/><path d="M40 160 C 120 150, 160 110, 220 100 S 320 50, 360 40 L360 170 L40 170Z" fill="#2f7a48"/><path d="M40 160 C 120 150, 160 110, 220 100 S 320 50, 360 40" fill="none" stroke="#8fe39f" stroke-width="4"/><circle cx="360" cy="40" r="8" fill="#f4b52a"/>${[60,120,180,240,300].map(x=>`<circle cx="${x}" cy="${150-(x-40)*.33+((x*7)%23-11)}" r="5" fill="#fff" opacity=".8"/>`).join('')}`,
+  iot: `<rect width="400" height="200" fill="#0a2a1d"/><rect y="150" width="400" height="50" fill="#5b3e22"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${30+i*48} 150 q-8 -30 0 -50 q8 20 0 50" fill="#4cc163"/>`).join('')}<rect x="190" y="70" width="10" height="110" fill="#cfd8d3"/><rect x="172" y="58" width="46" height="26" rx="5" fill="#fff"/><circle cx="208" cy="71" r="4" fill="#4cc163"/>${[1,2,3].map(r=>`<path d="M${195-r*18} ${50-r*4} a${r*20} ${r*20} 0 0 1 ${r*36} 0" fill="none" stroke="#f4b52a" stroke-width="3" opacity="${1-r*.25}"/>`).join('')}`,
+  res: `<rect width="400" height="200" fill="#0a2a1d"/>${[0,1,2].map(i=>`<g transform="translate(${90+i*80} ${30+i*10})"><rect width="120" height="150" rx="6" fill="${['#123d2b','#18513a','#eaf4ee'][i]}" stroke="#2f7a48" stroke-width="2"/>${[0,1,2,3,4,5].map(l=>`<rect x="14" y="${22+l*18}" width="${l==0?70:92-(l%3)*14}" height="${l==0?10:6}" rx="2" fill="${i==2?(l==0?'#0f3b2a':'#7a9a88'):'#2f7a48'}"/>`).join('')}</g>`).join('')}`
+};
+document.querySelectorAll('[data-art]').forEach(el => el.innerHTML = `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[el.dataset.art]}</svg>`);
+
+const verts = [
+  ['education','edu','Education & FDPs','Faculty development and AI programmes for agricultural institutions.','on','Active'],
+  ['weather','wx','Weather Advisory','Comparing forecast models to give district and field-level advice.','rs','Research'],
+  ['satellite','sat','Satellite Imagery','Crop monitoring from Sentinel-2 imagery and vegetation indices.','pl','Planned'],
+  ['analytics','an','Analytics','Yield, pest and soil models built on weather and satellite data.','pl','Planned'],
+  ['iot','iot','IoT Applications','Field sensors that give our models ground truth.','pl','Planned']
+];
+document.getElementById('vgrid').innerHTML = verts.map(v => `<a class="vc" href="#${v[0]}"><div class="th"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v[1]]}</svg></div><div class="bd"><span class="pill ${v[4]}">${v[5]}</span><h3>${v[2]}</h3><p>${v[3]}</p><span class="go">Explore</span></div></a>`).join('');
+
+const topics = [
+  ['Machine learning for agricultural and life sciences','Faculty, postgraduates','3 to 5 days'],
+  ['Calculus and linear algebra for ML','Faculty, students','2 to 3 days'],
+  ['Mathematical rigour for data science','Faculty, researchers','2 to 3 days'],
+  ['Deep learning with images and signals','Faculty, postgraduates','3 to 5 days'],
+  ['Satellite imagery and vegetation indices','Faculty, KVK staff','1 to 3 days'],
+  ['Generative AI for teaching and research','Faculty','1 to 2 days']
+];
+document.getElementById('topics').innerHTML = topics.map(t => `<tr><td data-l="Topic">${t[0]}</td><td data-l="Who It Suits">${t[1]}</td><td data-l="Length" style="white-space:nowrap">${t[2]}</td></tr>`).join('');
+
+const agenda = [
+  ['Field-based weather advisory: model comparison for Karnataka','<span class="pill rs">Research Stage</span>','Journal paper, open method'],
+  ['District-level crop yield prediction','<span class="pill rs">In Development</span>','Published after validation'],
+  ['Satellite crop monitoring with vegetation indices','<span class="pill pl">Planned</span>','Demo and paper'],
+  ['AI education outcomes in agricultural institutions','<span class="pill on">Ongoing</span>','Programme reports']
+];
+document.getElementById('agenda').innerHTML = agenda.map(a => `<tr><td data-l="Theme">${a[0]}</td><td data-l="Status">${a[1]}</td><td data-l="Output">${a[2]}</td></tr>`).join('');
+
+/* Certificate viewer */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+const closeLb = () => lb.classList.remove('open');
+document.querySelectorAll('.cert button').forEach(b => b.addEventListener('click', () => { if (!b.querySelector('img')) return; lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.classList.add('open'); document.getElementById('lbClose').focus(); }));
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* Tab routing on #hash */
+const tabs = [...document.querySelectorAll('section[data-tab]')].map(s => s.dataset.tab);
+const show = () => {
+  const h = location.hash.slice(1);
+  const t = h === 'roadmap' ? 'about' : tabs.includes(h) ? h : 'home';
+  document.querySelectorAll('section[data-tab]').forEach(s => s.classList.toggle('show', s.dataset.tab === t));
+  document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#' + t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'roadmap') { requestAnimationFrame(() => document.getElementById('roadmap').scrollIntoView()); }
+  else window.scrollTo(0, 0);
+};
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>
