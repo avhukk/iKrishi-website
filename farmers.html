@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ರೈತರಿಗೆ ಮಳೆ ಮುನ್ಸೂಚನೆ | iKrishi</title>
-<meta name="claude:search" content="Seven-day rainfall outlook in Kannada for the taluks of Dharwad district. Part of the iKrishi website, a green-themed site for an agricultural AI research initiative with separate pages for each vertical.">
-<meta name="description" content="Seven-day rainfall outlook in Kannada for the taluks of Dharwad district.">
-<meta property="og:title" content="ರೈತರಿಗೆ ಮಳೆ ಮುನ್ಸೂಚನೆ | iKrishi">
-<meta property="og:description" content="Seven-day rainfall outlook in Kannada for the taluks of Dharwad district.">
+<title>ರೈತರಿಗೆ ಹವಾಮಾನ ಸೂಚನೆ | iKrishi</title>
+<meta name="claude:search" content="Seven-day weather and farm notes in Kannada for the taluks of Dharwad district: rain, temperature, humidity, soil moisture and wind. Part of the iKrishi website, a green-themed site for AI and Computational Research in Agriculture with separate pages for each vertical.">
+<meta name="description" content="Seven-day weather and farm notes in Kannada for the taluks of Dharwad district: rain, temperature, humidity, soil moisture and wind.">
+<meta property="og:title" content="ರೈತರಿಗೆ ಹವಾಮಾನ ಸೂಚನೆ | iKrishi">
+<meta property="og:description" content="Seven-day weather and farm notes in Kannada for the taluks of Dharwad district: rain, temperature, humidity, soil moisture and wind.">
 <meta property="og:image" content="assets/ikrishi-logo-highres.png">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <header><div class="hd">
-  <a class="logo" href="index.html" aria-label="iKrishi home"><svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#e5383b" transform="translate(60 62) scale(1.0) rotate(0)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#7e22ce" transform="translate(60 62) scale(1.0) rotate(72)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#c81d5a" transform="translate(60 62) scale(1.0) rotate(144)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#5b21b6" transform="translate(60 62) scale(1.0) rotate(216)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#a21caf" transform="translate(60 62) scale(1.0) rotate(288)"/><circle cx="60" cy="62" r="9.0" fill="#fff"/><circle cx="60" cy="62" r="5.0" fill="#e5383b"/></svg><span><span style="color:var(--lp)">i</span><span style="color:var(--lr)">Krishi</span></span></a>
+  <a class="logo" href="index.html" aria-label="iKrishi home"><svg class="ik-mark" width="40" height="40" viewBox="-68 -68 136 136" aria-hidden="true"><circle r="60" fill="none" stroke="#6a1fb0" stroke-width="4"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#d7263d" transform="rotate(0) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#9d1f74" transform="rotate(72) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#6a1fb0" transform="rotate(144) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#9d1f74" transform="rotate(216) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#d7263d" transform="rotate(288) scale(.84)"/><circle r="8" fill="#fff"/><circle r="4.5" fill="#d7263d"/><g class="ik-orb" transform="rotate(55)"><animateTransform attributeName="transform" type="rotate" from="55" to="415" dur="6s" repeatCount="indefinite"/><circle cx="0" cy="-60" r="9" fill="#d7263d" stroke="#fff" stroke-width="3"/></g></svg><span><span style="color:var(--lp)">i</span><span style="color:var(--lr)">Krishi</span></span></a>
   <nav id="nav" aria-label="Main">
     <a href="index.html">Home</a><a href="education.html">Education &amp; FDPs</a><a href="weather.html">Weather Advisory</a><a href="satellite.html">Satellite Imagery</a><a href="analytics.html">Analytics</a><a href="iot.html">IoT</a><a href="research.html">Research</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a class="kn-link" href="farmers.html" lang="kn">ರೈತರಿಗೆ</a>
   </nav>
@@ -31,94 +31,131 @@
 .tk button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .tk button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .tk button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:stretch}
-.big{background:var(--soft);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.big .n{font-size:clamp(44px,7vw,68px);font-weight:800;line-height:1;white-space:nowrap}
-.big .n small{font-size:20px;font-weight:700;color:var(--mut)}
-.adv{border-radius:12px;padding:14px 16px;font-weight:700;font-size:17px}
-.adv.wet{background:#dbeafe;color:#1e3a8a}.adv.dry{background:#fff1cc;color:#6b4a00}.adv.mid{background:#d9f3df;color:#145d27}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-height:260px}
-.day{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.day .v{font-weight:800;font-size:15px;white-space:nowrap}
-.day .bar{width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:#3b82c4;min-height:3px}
-.day .p{font-size:13px;color:var(--mut);white-space:nowrap}
-.day .d{font-size:14px;font-weight:700;text-align:center;line-height:1.2}
-.st{padding:14px 16px;border-radius:12px;background:var(--soft);color:var(--mut);font-weight:700}
-.legend2{font-size:13px;color:var(--mut);margin-top:10px}
-@media(max-width:760px){.out{grid-template-columns:1fr}.days{min-height:200px;gap:4px}.day .v{font-size:13px}.day .d{font-size:12px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--soft);border-radius:14px;padding:16px}
+.tile .k{font-size:14px;color:var(--mut);font-weight:700}
+.tile .v{font-size:30px;font-weight:800;line-height:1.15;white-space:nowrap}
+.tile .v small{font-size:15px;color:var(--mut);font-weight:700}
+.tile .s{font-size:13px;color:var(--mut)}
+.notes{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.notes li{border-radius:12px;padding:14px 16px;font-weight:700;font-size:17px}
+.notes li span{display:block;font-weight:500;font-size:14px;opacity:.85;margin-top:2px}
+.n-wet{background:#dbeafe;color:#1e3a8a}.n-heat{background:#ffe4d6;color:#8a2c0d}.n-cold{background:#e0e7ff;color:#312e81}.n-humid{background:#fef3c7;color:#6b4a00}.n-dry{background:#fff1cc;color:#6b4a00}.n-wind{background:#ede9fe;color:#4c1d95}.n-ok{background:#d9f3df;color:#145d27}
+.tband{position:relative;height:10px;border-radius:5px;background:var(--line);min-width:90px}
+.tband i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3b82c4,#f59e0b,#dc2626)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{padding:14px 16px;border-radius:12px;background:var(--soft);color:var(--mut);font-weight:700;margin-bottom:16px}
+.src a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
+.small{font-size:13px;color:var(--mut)}
 </style>
 <div class="kn">
-<div class="vh band"><div class="wrap in"><div><span class="pill on">ರೈತರಿಗೆ</span><h1>ಈ ವಾರದ ಮಳೆ ಮುನ್ಸೂಚನೆ</h1><p>ಧಾರವಾಡ ಜಿಲ್ಲೆಯ ತಾಲ್ಲೂಕುಗಳಿಗೆ ಮುಂದಿನ 7 ದಿನಗಳ ಮಳೆ ಅಂದಾಜು ಮತ್ತು ಸರಳ ಸೂಚನೆ.</p><p class="en">Seven-day rainfall outlook for the taluks of Dharwad district, in Kannada.</p></div><div class="art" data-art="wx"></div></div></div>
+<div class="vh band"><div class="wrap in"><div><span class="pill on">ರೈತರಿಗೆ</span><h1>ಈ ವಾರದ ಹವಾಮಾನ ಮತ್ತು ಕೃಷಿ ಸೂಚನೆ</h1><p>ಧಾರವಾಡ ಜಿಲ್ಲೆಯ ತಾಲ್ಲೂಕುಗಳಿಗೆ ಮುಂದಿನ 7 ದಿನಗಳ ತಾಪಮಾನ, ಮಳೆ, ಆರ್ದ್ರತೆ, ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಗಾಳಿ, ಸರಳ ಸೂಚನೆಗಳೊಂದಿಗೆ.</p><p class="en">Seven-day weather for the taluks of Dharwad district: temperature, rain, humidity, soil moisture and wind, with simple farm notes in Kannada.</p></div><div class="art" data-art="wx"></div></div></div>
 
 <div class="band wrap">
   <div class="tk" id="tk" role="group" aria-label="ತಾಲ್ಲೂಕು ಆಯ್ಕೆ"></div>
   <div class="st" id="st">ಮುನ್ಸೂಚನೆ ಪಡೆಯುತ್ತಿದ್ದೇವೆ…</div>
-  <div class="out" id="out" hidden>
-    <div class="big">
-      <div id="tn" style="font-size:22px;font-weight:800"></div>
-      <div>ಮುಂದಿನ 7 ದಿನಗಳ ಒಟ್ಟು ಮಳೆ</div>
-      <div class="n"><span id="r7"></span> <small>ಮಿ.ಮೀ.</small></div>
-      <div>ಮುಂದಿನ 3 ದಿನ: <b id="r3"></b> ಮಿ.ಮೀ.</div>
-      <div class="adv" id="adv"></div>
-      <p class="en" id="adven"></p>
+  <div id="out" hidden>
+    <h2 id="tn" style="margin-bottom:14px"></h2>
+    <div class="tiles">
+      <div class="tile"><div class="k">ತಾಪಮಾನ (ಕನಿಷ್ಠ – ಗರಿಷ್ಠ)</div><div class="v" id="v-t"></div><div class="s">Temperature, 7 days</div></div>
+      <div class="tile"><div class="k">ಮಳೆ, 7 ದಿನ</div><div class="v" id="v-r"></div><div class="s">Rain, 7-day total</div></div>
+      <div class="tile"><div class="k">ಗಾಳಿಯ ಆರ್ದ್ರತೆ</div><div class="v" id="v-h"></div><div class="s">Average humidity</div></div>
+      <div class="tile"><div class="k">ಮಣ್ಣಿನ ತೇವಾಂಶ</div><div class="v" id="v-sm"></div><div class="s" id="v-sm2">Soil moisture, 3–9 cm</div></div>
+      <div class="tile"><div class="k">ಬೆಳೆಗೆ ನೀರಿನ ಬೇಡಿಕೆ</div><div class="v" id="v-et"></div><div class="s">Crop water demand (ET₀)</div></div>
     </div>
-    <div>
-      <div class="days" id="days"></div>
-      <p class="legend2">ನೀಲಿ ಕಂಬ: ದಿನದ ಮಳೆ (ಮಿ.ಮೀ.). ಕೆಳಗಿನ ಸಂಖ್ಯೆ: ಮಳೆಯ ಸಾಧ್ಯತೆ (%).</p>
-    </div>
+    <h3>ಈ ವಾರದ ಸೂಚನೆಗಳು</h3>
+    <ul class="notes" id="notes"></ul>
+    <h3>ದಿನವಾರು ಮುನ್ಸೂಚನೆ</h3>
+    <div class="tbl"><table class="stack"><thead><tr><th>ದಿನ</th><th class="num">ಕನಿಷ್ಠ / ಗರಿಷ್ಠ °C</th><th></th><th class="num">ಮಳೆ ಮಿ.ಮೀ.</th><th class="num">ಮಳೆ ಸಾಧ್ಯತೆ</th><th class="num">ಆರ್ದ್ರತೆ %</th><th>ಮಣ್ಣಿನ ತೇವ</th><th class="num">ಗಾಳಿ ಕಿ.ಮೀ./ಗಂ.</th></tr></thead><tbody id="days"></tbody></table></div>
   </div>
 </div>
 
 <div class="band wrap" style="padding-top:0">
   <h2>ಎಲ್ಲ ತಾಲ್ಲೂಕುಗಳು</h2>
-  <div class="tbl"><table class="stack"><thead><tr><th>ತಾಲ್ಲೂಕು</th><th style="text-align:right">ಮುಂದಿನ 3 ದಿನ (ಮಿ.ಮೀ.)</th><th style="text-align:right">7 ದಿನ (ಮಿ.ಮೀ.)</th><th>ಸೂಚನೆ</th></tr></thead><tbody id="all"><tr><td colspan="4">ಮುನ್ಸೂಚನೆ ಪಡೆಯುತ್ತಿದ್ದೇವೆ…</td></tr></tbody></table></div>
-  <p class="legend2" id="upd"></p>
+  <div class="tbl"><table class="stack"><thead><tr><th>ತಾಲ್ಲೂಕು</th><th class="num">ತಾಪಮಾನ °C</th><th class="num">7 ದಿನ ಮಳೆ ಮಿ.ಮೀ.</th><th>ಮಣ್ಣಿನ ತೇವ</th><th>ಮುಖ್ಯ ಸೂಚನೆ</th></tr></thead><tbody id="all"><tr><td colspan="5">ಮುನ್ಸೂಚನೆ ಪಡೆಯುತ್ತಿದ್ದೇವೆ…</td></tr></tbody></table></div>
+  <p class="small" id="upd"></p>
 </div>
 
 <div class="band wrap" style="padding-top:0">
   <div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div><h3>ಈ ಮಾಹಿತಿ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ?</h3><p>ಜಾಗತಿಕ ಹವಾಮಾನ ಮಾದರಿಗಳ ಮುನ್ಸೂಚನೆಯನ್ನು Open-Meteo ಮೂಲಕ ಪಡೆಯುತ್ತೇವೆ. ಈ ಮಾದರಿಗಳು ಪ್ರತಿ ಹೊಲದ ಸಣ್ಣ ಮಳೆಯನ್ನು ಸರಿಯಾಗಿ ಹೇಳಲಾರವು, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಊರಿನ ಮಳೆ ಬೇರೆಯಾಗಬಹುದು.</p><p class="en">Forecasts from global weather models, via Open-Meteo.com (CC BY 4.0). Local rainfall can differ.</p></div>
-    <div><h3>ಮುಖ್ಯ ಸೂಚನೆ</h3><p>ಇದು ಕಲಿಕೆ ಮತ್ತು ಸಂಶೋಧನೆಗಾಗಿ ಮಾತ್ರ. ಬಿತ್ತನೆ, ಸಿಂಪಡಣೆ ಮುಂತಾದ ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗೆ ಭಾರತೀಯ ಹವಾಮಾನ ಇಲಾಖೆ (IMD) ಹಾಗೂ ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯದ ಕೃಷಿ ಹವಾಮಾನ ಸಲಹೆಗಳನ್ನು ಅನುಸರಿಸಿ.</p><p class="en">For learning and research only. For farm decisions, follow IMD and agricultural university agromet advisories.</p></div>
+    <div class="src"><h3>ಅಧಿಕೃತ ಕೃಷಿ ಹವಾಮಾನ ಸಲಹೆ</h3><p>ಭಾರತೀಯ ಹವಾಮಾನ ಇಲಾಖೆ (IMD), ಧಾರವಾಡ ಹಾಗೂ ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಧಾರವಾಡದ ಕೃಷಿ ಹವಾಮಾನ ವಿಭಾಗ ಜಂಟಿಯಾಗಿ ಪ್ರಕಟಿಸುವ ಸಲಹೆಗಳು:</p>
+      <a href="https://mausam.imd.gov.in/bengaluru/mcdata/nkafc.pdf" rel="noopener">ಉತ್ತರ ಕರ್ನಾಟಕ ಹವಾಮಾನ ಮತ್ತು ಕೃಷಿ ಸಲಹಾ ಬುಲೆಟಿನ್ (PDF)<span class="en" style="display:block">North Karnataka weather and agromet advisory, IMD Dharwad with UAS Dharwad</span></a>
+      <a href="https://mausam.imd.gov.in/bengaluru/mcdata/agromete.pdf" rel="noopener">ಕರ್ನಾಟಕ ರಾಜ್ಯ ಕೃಷಿ ಹವಾಮಾನ ಸಲಹೆ (PDF)<span class="en" style="display:block">Karnataka state agromet advisory bulletin</span></a>
+      <a href="https://city.imd.gov.in/citywx/citywxnew.php?id=43200" rel="noopener">ಧಾರವಾಡ ನಗರ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ, IMD<span class="en" style="display:block">IMD local forecast for Dharwad</span></a>
+    </div>
+    <div><h3>ಈ ಮಾಹಿತಿ ಬಗ್ಗೆ</h3><p>ಜಾಗತಿಕ ಹವಾಮಾನ ಮಾದರಿಗಳ ಮುನ್ಸೂಚನೆಯನ್ನು Open-Meteo ಮೂಲಕ ಪಡೆಯುತ್ತೇವೆ. ಮಣ್ಣಿನ ತೇವಾಂಶವೂ ಮಾದರಿಯ ಅಂದಾಜು; ನಿಮ್ಮ ಹೊಲದ ಮಣ್ಣಿನ ಪ್ರಕಾರ ಬೇರೆಯಾಗಬಹುದು.</p><p>ಇದು ಕಲಿಕೆ ಮತ್ತು ಸಂಶೋಧನೆಗಾಗಿ ಮಾತ್ರ. ಬಿತ್ತನೆ, ಸಿಂಪಡಣೆ ಮುಂತಾದ ನಿರ್ಧಾರಗಳಿಗೆ ಮೇಲಿನ ಅಧಿಕೃತ ಸಲಹೆಗಳನ್ನು ಅನುಸರಿಸಿ.</p><p class="en">Model forecasts via Open-Meteo.com (CC BY 4.0). Soil moisture is a model estimate and varies with soil type. For learning and research only; follow the official advisories for farm decisions.</p></div>
   </div>
 </div>
 </div>
 <script>
 {
-const T=[["ಧಾರವಾಡ","Dharwad",15.4589,75.0078],["ಹುಬ್ಬಳ್ಳಿ","Hubballi",15.3647,75.1240],["ಕಲಘಟಗಿ","Kalaghatagi",15.1830,74.9706],["ಕುಂದಗೋಳ","Kundagol",15.2565,75.2479],["ನವಲಗುಂದ","Navalagunda",15.5596,75.3685],["ಅಳ್ನಾವರ","Alnavar",15.4268,74.7419],["ಅಣ್ಣಿಗೇರಿ","Annigeri",15.4248,75.4337]];
-const ADV={wet:["ಮಳೆ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ಔಷಧಿ ಸಿಂಪಡಣೆ ಮತ್ತು ಗೊಬ್ಬರ ಹಾಕುವುದನ್ನು ಮುಂದೂಡಿ.","Rain likely: postpone spraying and fertiliser application."],dry:["ಒಣ ಹವೆ: ನೀರಾವರಿ ವ್ಯವಸ್ಥೆ ಇದ್ದರೆ ಯೋಜಿಸಿ.","Dry spell: plan irrigation if you have it."],mid:["ಅಲ್ಪ ಮಳೆ: ದಿನದ ಮುನ್ಸೂಚನೆಯನ್ನು ಗಮನಿಸುತ್ತಿರಿ.","Light rain: keep checking the daily forecast."]};
-const kind=(r3,r7)=>r3>=10?"wet":r7<2?"dry":"mid";
-const f1=x=>(Math.round(x*10)/10).toLocaleString("kn-IN",{maximumFractionDigits:1});
-let data=null,cur=0;try{cur=+(localStorage.getItem("ik_tk")||0)||0}catch(e){}
+const T=[["ಧಾರವಾಡ",15.4589,75.0078],["ಹುಬ್ಬಳ್ಳಿ",15.3647,75.1240],["ಕಲಘಟಗಿ",15.1830,74.9706],["ಕುಂದಗೋಳ",15.2565,75.2479],["ನವಲಗುಂದ",15.5596,75.3685],["ಅಳ್ನಾವರ",15.4268,74.7419],["ಅಣ್ಣಿಗೇರಿ",15.4248,75.4337]];
+const N={
+ wind:["n-wind","ಗಾಳಿ ಜೋರಾಗಿದೆ: ಔಷಧಿ ಸಿಂಪಡಣೆ ಮಾಡಬೇಡಿ.","Strong wind: avoid spraying."],
+ wet:["n-wet","ಮಳೆ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ಔಷಧಿ ಸಿಂಪಡಣೆ ಮತ್ತು ಗೊಬ್ಬರ ಹಾಕುವುದನ್ನು ಮುಂದೂಡಿ.","Rain likely: postpone spraying and fertiliser application."],
+ heat:["n-heat","ಬಿಸಿಲು ಹೆಚ್ಚು: ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ನೀರು ಹಾಯಿಸಿ; ಜಾನುವಾರುಗಳಿಗೆ ನೆರಳು ಮತ್ತು ನೀರು ಕೊಡಿ.","Hot days: irrigate early morning or evening; give livestock shade and water."],
+ cold:["n-cold","ರಾತ್ರಿ ಚಳಿ ಹೆಚ್ಚು: ಸಸಿಮಡಿ ಮತ್ತು ಜಾನುವಾರುಗಳನ್ನು ಚಳಿಯಿಂದ ರಕ್ಷಿಸಿ.","Cold nights: protect nurseries and livestock from cold."],
+ humid:["n-humid","ಗಾಳಿಯಲ್ಲಿ ತೇವಾಂಶ ಹೆಚ್ಚು: ರೋಗ ಮತ್ತು ಕೀಟಗಳಿಗಾಗಿ ಬೆಳೆಯನ್ನು ಗಮನಿಸಿ.","High humidity: watch crops for disease and pests."],
+ dry:["n-dry","ಮಣ್ಣು ಒಣಗುತ್ತಿದೆ: ನೀರಾವರಿ ಇದ್ದರೆ ಯೋಜಿಸಿ.","Soil is drying: plan irrigation if available."],
+ ok:["n-ok","ಹವಾಮಾನ ಸಾಧಾರಣ: ದಿನನಿತ್ಯದ ಕೃಷಿ ಕೆಲಸ ಮುಂದುವರಿಸಿ.","Weather is normal: continue routine farm work."]};
+const SM=v=>v==null?["–",""]:v<0.15?["ಒಣ","Dry"]:v<=0.30?["ಸಾಧಾರಣ","Moderate"]:["ತೇವ","Moist"];
+const f1=x=>x==null||isNaN(x)?"–":(Math.round(x*10)/10).toLocaleString("kn-IN",{maximumFractionDigits:1});
+const f0=x=>x==null||isNaN(x)?"–":Math.round(x).toLocaleString("kn-IN");
+const avg=a=>{const b=a.filter(v=>v!=null);return b.length?b.reduce((x,y)=>x+y,0)/b.length:null};
+let data=null,cur=0;try{cur=+(localStorage.getItem("ik_tk")||0)||0;if(cur>=T.length)cur=0}catch(e){}
 const tk=document.getElementById("tk"),st=document.getElementById("st"),out=document.getElementById("out");
 tk.innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${t[0]}</button>`).join("");
 tk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;try{localStorage.setItem("ik_tk",cur)}catch(e){}tk.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));show();});
-function sums(d){const p=d.daily.precipitation_sum.map(v=>v||0);return{p,pp:d.daily.precipitation_probability_max||[],t:d.daily.time,r3:p.slice(0,3).reduce((a,b)=>a+b,0),r7:p.reduce((a,b)=>a+b,0)}}
-function show(){
-  if(!data)return;const s=sums(data[cur]),k=kind(s.r3,s.r7),mx=Math.max(5,...s.p);
-  document.getElementById("tn").textContent=T[cur][0];
-  document.getElementById("r7").textContent=f1(s.r7);document.getElementById("r3").textContent=f1(s.r3);
-  const a=document.getElementById("adv");a.className="adv "+k;a.textContent=ADV[k][0];document.getElementById("adven").textContent=ADV[k][1];
-  document.getElementById("days").innerHTML=s.t.map((d,i)=>{const dt=new Date(d+"T00:00:00");const w=dt.toLocaleDateString("kn-IN",{weekday:"short"});const dd=dt.toLocaleDateString("kn-IN",{day:"numeric",month:"short"});const h=Math.round(s.p[i]/mx*180);return `<div class="day"><span class="v">${f1(s.p[i])}</span><div class="bar" style="height:${h}px"></div><span class="p">${s.pp[i]==null?"–":s.pp[i]+"%"}</span><span class="d">${w}<br>${dd}</span></div>`}).join("");
+function digest(d){
+  const D=d.daily,H=d.hourly,n=D.time.length,day=[];
+  for(let i=0;i<n;i++){const hs=H.time.map((t,j)=>t.startsWith(D.time[i])?j:-1).filter(j=>j>=0);
+    day.push({t:D.time[i],tmax:D.temperature_2m_max[i],tmin:D.temperature_2m_min[i],p:D.precipitation_sum[i]||0,pp:(D.precipitation_probability_max||[])[i],et:(D.et0_fao_evapotranspiration||[])[i],w:(D.wind_speed_10m_max||[])[i],rh:avg(hs.map(j=>H.relative_humidity_2m[j])),sm:avg(hs.map(j=>H.soil_moisture_3_to_9cm[j]))});}
+  const r3=day.slice(0,3).reduce((a,x)=>a+x.p,0),r7=day.reduce((a,x)=>a+x.p,0);
+  const tmin=Math.min(...day.map(x=>x.tmin)),tmax=Math.max(...day.map(x=>x.tmax));
+  const sm3=avg(day.slice(0,3).map(x=>x.sm)),rh=avg(day.map(x=>x.rh)),et=avg(day.map(x=>x.et));
+  const notes=[];
+  if(day.slice(0,3).some(x=>x.w>=20))notes.push("wind");
+  if(r3>=10)notes.push("wet");
+  if(day.some(x=>x.tmax>=35))notes.push("heat");
+  if(day.some(x=>x.tmin<=12))notes.push("cold");
+  if(day.filter(x=>x.rh>=85&&x.tmax>=18&&x.tmax<=32).length>=2)notes.push("humid");
+  if(sm3!=null&&sm3<0.15&&r7<5)notes.push("dry");
+  if(!notes.length)notes.push("ok");
+  return{day,r3,r7,tmin,tmax,sm3,rh,et,notes};
 }
-const url="https://api.open-meteo.com/v1/forecast?latitude="+T.map(t=>t[2]).join(",")+"&longitude="+T.map(t=>t[3]).join(",")+"&daily=precipitation_sum,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7";
+function show(){
+  if(!data)return;const g=data[cur];
+  document.getElementById("tn").textContent=T[cur][0];
+  document.getElementById("v-t").innerHTML=`${f0(g.tmin)} – ${f0(g.tmax)} <small>°C</small>`;
+  document.getElementById("v-r").innerHTML=`${f1(g.r7)} <small>ಮಿ.ಮೀ.</small>`;
+  document.getElementById("v-h").innerHTML=`${f0(g.rh)} <small>%</small>`;
+  const sm=SM(g.sm3);document.getElementById("v-sm").textContent=sm[0];document.getElementById("v-sm2").textContent=`${sm[1]} · ${g.sm3==null?"–":g.sm3.toFixed(2)} m³/m³, 3–9 cm`;
+  document.getElementById("v-et").innerHTML=`${f1(g.et)} <small>ಮಿ.ಮೀ./ದಿನ</small>`;
+  document.getElementById("notes").innerHTML=g.notes.map(k=>`<li class="${N[k][0]}">${N[k][1]}<span>${N[k][2]}</span></li>`).join("");
+  const lo=Math.min(...g.day.map(x=>x.tmin))-1,hi=Math.max(...g.day.map(x=>x.tmax))+1,sp=Math.max(1,hi-lo);
+  document.getElementById("days").innerHTML=g.day.map(x=>{const dt=new Date(x.t+"T00:00:00");const lab=dt.toLocaleDateString("kn-IN",{weekday:"short",day:"numeric",month:"short"});
+    return `<tr><td data-l="ದಿನ"><b>${lab}</b></td><td data-l="ಕನಿಷ್ಠ / ಗರಿಷ್ಠ °C" class="num">${f0(x.tmin)} / ${f0(x.tmax)}</td><td data-l=""><div class="tband"><i style="left:${(x.tmin-lo)/sp*100}%;right:${100-(x.tmax-lo)/sp*100}%"></i></div></td><td data-l="ಮಳೆ ಮಿ.ಮೀ." class="num">${f1(x.p)}</td><td data-l="ಮಳೆ ಸಾಧ್ಯತೆ" class="num">${x.pp==null?"–":x.pp+"%"}</td><td data-l="ಆರ್ದ್ರತೆ %" class="num">${f0(x.rh)}</td><td data-l="ಮಣ್ಣಿನ ತೇವ">${SM(x.sm)[0]}</td><td data-l="ಗಾಳಿ ಕಿ.ಮೀ./ಗಂ." class="num">${f0(x.w)}</td></tr>`}).join("");
+}
+const lat=T.map(t=>t[1]).join(","),lon=T.map(t=>t[2]).join(",");
+const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,wind_speed_10m_max&hourly=relative_humidity_2m,soil_moisture_3_to_9cm&timezone=Asia%2FKolkata&forecast_days=7`;
 fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
-  data=Array.isArray(j)?j:[j];st.hidden=true;out.hidden=false;show();
-  document.getElementById("all").innerHTML=data.map((d,i)=>{const s=sums(d),k=kind(s.r3,s.r7);return `<tr><td data-l="ತಾಲ್ಲೂಕು"><b>${T[i][0]}</b></td><td data-l="3 ದಿನ" style="text-align:right">${f1(s.r3)}</td><td data-l="7 ದಿನ" style="text-align:right">${f1(s.r7)}</td><td data-l="ಸೂಚನೆ">${ADV[k][0]}</td></tr>`}).join("");
-  const now=new Date();document.getElementById("upd").textContent="ಮಾಹಿತಿ ಪಡೆದ ಸಮಯ: "+now.toLocaleString("kn-IN",{dateStyle:"medium",timeStyle:"short"});
-}).catch(()=>{st.textContent="ಮುನ್ಸೂಚನೆ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. (Forecast unavailable right now; please try again later.)";document.getElementById("all").innerHTML='<tr><td colspan="4">ಮುನ್ಸೂಚನೆ ಈಗ ಲಭ್ಯವಿಲ್ಲ.</td></tr>';});
+  data=(Array.isArray(j)?j:[j]).map(digest);st.hidden=true;out.hidden=false;show();
+  document.getElementById("all").innerHTML=data.map((g,i)=>`<tr><td data-l="ತಾಲ್ಲೂಕು"><b>${T[i][0]}</b></td><td data-l="ತಾಪಮಾನ °C" class="num">${f0(g.tmin)} – ${f0(g.tmax)}</td><td data-l="7 ದಿನ ಮಳೆ" class="num">${f1(g.r7)}</td><td data-l="ಮಣ್ಣಿನ ತೇವ">${SM(g.sm3)[0]}</td><td data-l="ಮುಖ್ಯ ಸೂಚನೆ">${N[g.notes[0]][1]}</td></tr>`).join("");
+  document.getElementById("upd").textContent="ಮಾಹಿತಿ ಪಡೆದ ಸಮಯ: "+new Date().toLocaleString("kn-IN",{dateStyle:"medium",timeStyle:"short"});
+}).catch(()=>{st.textContent="ಮುನ್ಸೂಚನೆ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. (Forecast unavailable right now; please try again later.)";document.getElementById("all").innerHTML='<tr><td colspan="5">ಮುನ್ಸೂಚನೆ ಈಗ ಲಭ್ಯವಿಲ್ಲ.</td></tr>';});
 }
 </script>
 
 </main>
 <footer class="band"><div class="wrap">
   <div class="fg">
-    <div><img src="assets/ikrishi-logo-dark.svg" alt="iKrishi" width="170" height="51" style="margin-bottom:10px"><p style="margin:0">AI and computation research in agricultural technology, Dharwad.</p></div>
+    <div><img src="assets/ikrishi-logo-dark.svg" alt="iKrishi" width="170" height="51" style="margin-bottom:10px"><p style="margin:0">AI and Computational Research in Agriculture. Dharwad, Karnataka, India.</p></div>
     <div><h4>Verticals</h4><a href="education.html">Education &amp; FDPs</a><a href="weather.html">Weather Advisory</a><a href="satellite.html">Satellite Imagery</a><a href="analytics.html">Analytics</a><a href="iot.html">IoT</a></div>
     <div><h4>Research</h4><a href="research.html">Publications</a><a href="research.html">Talks</a></div>
     <div><h4>About</h4><a href="about.html">About Us</a><a href="about.html#roadmap">Roadmap</a><a href="about.html">Certificates</a></div>
-    <div><h4>Contact</h4><a href="contact.html">Enquiry Form</a><a href="farmers.html" lang="kn">ರೈತರಿಗೆ ಮಳೆ ಮುನ್ಸೂಚನೆ</a><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact Us</a><a href="farmers.html" lang="kn">ರೈತರಿಗೆ ಹವಾಮಾನ ಸೂಚನೆ</a><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a></div>
   </div>
-  <div class="cp">© 2026 iKrishi, Dharwad</div>
+  <div class="cp">© 2026 iKrishi · Dharwad, Karnataka, India</div>
 </div></footer>
 <script src="site.js"></script>
 </body>

@@ -1,7 +1,4 @@
 {
-/* Microsoft Forms enquiry link */
-const FORM_URL = 'https://forms.cloud.microsoft/r/SHBFzd6mUR';
-if (FORM_URL && document.getElementById('formBtn')) { const b = document.getElementById('formBtn'); b.href = FORM_URL; b.target = '_blank'; b.rel = 'noopener'; }
 
 const NS = 'http://www.w3.org/2000/svg';
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -22,22 +19,32 @@ for (let r = 0; r < 7; r++) for (let c = 0; c < 15; c++) {
   swath += `<polygon points="${pts}" fill="${n}" stroke="#123" stroke-opacity=".5" stroke-width="2"/>`;
 }
 f.innerHTML = `<defs>
-<clipPath id="sw"><polygon points="-46,52 46,52 150,420 -150,420"><animateTransform attributeName="transform" type="translate" from="-260 0" to="1460 0" dur="16s" repeatCount="indefinite"/></polygon></clipPath>
-<clipPath id="trail"><rect x="-260" y="0" height="420" width="0"><animate attributeName="width" from="0" to="1720" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+<clipPath id="sw"><polygon points="-40,92 40,92 150,420 -150,420"><animateTransform attributeName="transform" type="translate" from="-260 0" to="1460 0" dur="14s" repeatCount="indefinite"/></polygon></clipPath>
+<clipPath id="trail"><rect x="-260" y="0" height="420" width="0"><animate attributeName="width" from="0" to="1720" dur="14s" repeatCount="indefinite"/></rect></clipPath>
 <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3b2a" stop-opacity=".55"/><stop offset=".35" stop-color="#0f3b2a" stop-opacity="0"/></linearGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#e09a12"/></linearGradient></defs>
 <rect width="1200" height="420" fill="#2a4d2a"/>${base}
 <path d="M-20 300 C 200 250, 380 340, 640 280 S 1000 230, 1220 270" fill="none" stroke="#6b8fa8" stroke-width="14" stroke-linecap="round"/>
 <path d="M-20 300 C 200 250, 380 340, 640 280 S 1000 230, 1220 270" fill="none" stroke="#9cc3da" stroke-width="5"/>
-<g clip-path="url(#trail)" opacity=".45">${swath}</g>
+<g clip-path="url(#trail)"><animate attributeName="opacity" values=".5;.5;0;0" keyTimes="0;.86;.95;1" dur="14s" repeatCount="indefinite"/>${swath}</g>
 <g clip-path="url(#sw)">${swath}</g>
-<g><animateTransform attributeName="transform" type="translate" from="-260 0" to="1460 0" dur="16s" repeatCount="indefinite"/>
-<polygon points="-46,52 46,52 150,420 -150,420" fill="url(#beam)"/>
-<path d="M-46 52 L-150 420 M46 52 L150 420" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="7 7"/>
-<g transform="translate(0 38) scale(1.45)"><rect x="-14" y="-9" width="28" height="18" rx="3" fill="#dfe6ea"/><rect x="-14" y="-9" width="28" height="7" rx="3" fill="#fff"/><rect x="-60" y="-6" width="40" height="12" fill="#2c5d8a" stroke="#cfe" stroke-width="1"/><rect x="20" y="-6" width="40" height="12" fill="#2c5d8a" stroke="#cfe" stroke-width="1"/><path d="M-20 0h6M14 0h6" stroke="#cfe" stroke-width="2"/><circle cx="0" cy="11" r="3" fill="#f4b52a"/></g></g>
 <rect width="1200" height="420" fill="url(#haze)"/>
+<path d="M0 74 H1200" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 10"/>
 <g transform="translate(905 175)"><circle r="20" fill="none" stroke="#f4b52a" stroke-width="3"><animate attributeName="r" values="12;58" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle><circle r="26" fill="#f4b52a" opacity=".3"/><circle r="10" fill="#f4b52a" stroke="#fff" stroke-width="3"/>
-<g transform="translate(-30 -92)">${[8,24,40,54].map((x,i)=>`<path class="drop" style="animation-delay:${i*.27}s" d="M${x} 48 l-5 12" stroke="#9cc3da" stroke-width="3" stroke-linecap="round"/>`).join('')}<ellipse cx="30" cy="28" rx="34" ry="16" fill="#fff" opacity=".95"/><circle cx="18" cy="20" r="14" fill="#fff"/><circle cx="38" cy="16" r="18" fill="#fff"/></g></g>`;
+<g transform="translate(-30 -92)">${[8,24,40,54].map((x,i)=>`<path class="drop" style="animation-delay:${i*.27}s" d="M${x} 48 l-5 12" stroke="#9cc3da" stroke-width="3" stroke-linecap="round"/>`).join('')}<ellipse cx="30" cy="28" rx="34" ry="16" fill="#fff" opacity=".95"/><circle cx="18" cy="20" r="14" fill="#fff"/><circle cx="38" cy="16" r="18" fill="#fff"/></g></g>
+<g><animateTransform attributeName="transform" type="translate" from="-260 0" to="1460 0" dur="14s" repeatCount="indefinite"/>
+<polygon points="-40,92 40,92 150,420 -150,420" fill="url(#beam)"/>
+<path d="M-40 92 L-150 420 M40 92 L150 420" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="7 7"/>
+<circle cx="0" cy="74" r="64" fill="url(#halo)"/>
+<g transform="translate(0 74) scale(2)">
+<rect x="-58" y="-7" width="40" height="14" rx="1.5" fill="url(#panel)" stroke="#7a4b00" stroke-width="1"/><path d="M-48 -7v14M-38 -7v14M-28 -7v14" stroke="#7a4b00" stroke-width=".8"/>
+<rect x="18" y="-7" width="40" height="14" rx="1.5" fill="url(#panel)" stroke="#7a4b00" stroke-width="1"/><path d="M28 -7v14M38 -7v14M48 -7v14" stroke="#7a4b00" stroke-width=".8"/>
+<path d="M-18 0h4M14 0h4" stroke="#e8eef2" stroke-width="2.5"/>
+<rect x="-14" y="-11" width="28" height="22" rx="4" fill="#f4f7fa" stroke="#9aa7b1" stroke-width="1.2"/><rect x="-14" y="-11" width="28" height="7" rx="3" fill="#ffffff"/>
+<circle cx="0" cy="13" r="4" fill="#1f2a33" stroke="#9aa7b1"/><circle cx="0" cy="13" r="1.6" fill="#5fd3ff"/>
+</g></g>`;
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.pauseAnimations(); f.setCurrentTime(7); }
 
 }
@@ -90,6 +97,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 }
 
 
+/* Still logo for people who prefer less motion */
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.ik-mark').forEach(m => m.pauseAnimations());
 /* Current page in the menu */
 const here = (location.pathname.split('/').pop() || 'index.html').replace(/^$/, 'index.html');
 document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here === 'index.html' && h === 'index.html')) a.setAttribute('aria-current', 'page'); });
