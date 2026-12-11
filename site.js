@@ -60,13 +60,13 @@ const art = {
 document.querySelectorAll('[data-art]').forEach(el => el.innerHTML = `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[el.dataset.art]}</svg>`);
 
 const verts = [
-  ['education','edu','Education & FDPs','Faculty development and AI programmes for agricultural institutions.','on','Active'],
-  ['weather','wx','Weather Advisory','Comparing forecast models to give district and field-level advice.','rs','Research'],
-  ['satellite','sat','Satellite Imagery','Crop monitoring from Sentinel-2 imagery and vegetation indices.','pl','Planned'],
-  ['analytics','an','Analytics','Yield, pest and soil models built on weather and satellite data.','pl','Planned'],
-  ['iot','iot','IoT Applications','Field sensors that give our models ground truth.','pl','Planned']
+  ['training.html','edu','AI Training for Agriculture','Faculty development and AI programmes for agricultural institutions.','on','Active'],
+  ['research.html#weather','wx','Weather Advisory','Comparing forecast models to give district and field-level advice.','rs','Research'],
+  ['research.html#satellite','sat','Satellite Imagery','Crop monitoring from Sentinel-2 imagery and vegetation indices.','pl','Planned'],
+  ['research.html#analytics','an','Analytics','Yield, pest and soil models built on weather and satellite data.','pl','Planned'],
+  ['research.html#iot','iot','IoT Applications','Field sensors that give our models ground truth.','pl','Planned']
 ];
-const vg = document.getElementById('vgrid'); if (vg) vg.innerHTML = verts.map(v => `<a class="vc" href="${v[0]}.html"><div class="th"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v[1]]}</svg></div><div class="bd"><span class="pill ${v[4]}">${v[5]}</span><h3>${v[2]}</h3><p>${v[3]}</p><span class="go">Explore</span></div></a>`).join('');
+const vg = document.getElementById('vgrid'); if (vg) vg.innerHTML = verts.map(v => `<a class="vc" href="${v[0]}"><div class="th"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v[1]]}</svg></div><div class="bd"><span class="pill ${v[4]}">${v[5]}</span><h3>${v[2]}</h3><p>${v[3]}</p><span class="go">Explore</span></div></a>`).join('');
 
 const topics = [
   ['Machine learning for agricultural and life sciences','Faculty, postgraduates','3 to 5 days'],
@@ -97,13 +97,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 }
 
 
+/* Demo pages light up Demos in the menu */
 /* Still logo for people who prefer less motion */
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.ik-mark').forEach(m => m.pauseAnimations());
 /* Current page in the menu */
 const here = (location.pathname.split('/').pop() || 'index.html').replace(/^$/, 'index.html');
-document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here === 'index.html' && h === 'index.html')) a.setAttribute('aria-current', 'page'); });
+document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here.startsWith('demo') && h === 'demos.html')) a.setAttribute('aria-current', 'page'); });
 /* Old single-page links such as /#weather go to the new pages */
-const OLD = {'home': 'index.html', 'education': 'education.html', 'weather': 'weather.html', 'satellite': 'satellite.html', 'analytics': 'analytics.html', 'iot': 'iot.html', 'research': 'research.html', 'about': 'about.html', 'contact': 'contact.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap'};
+const OLD = {'home': 'index.html', 'training': 'training.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'about.html#contact', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
 const hh = location.hash.slice(1);
 if ((here === 'index.html') && OLD[hh] && hh !== 'home') location.replace(OLD[hh]);
 if (hh === 'home') history.replaceState(null, '', location.pathname);
