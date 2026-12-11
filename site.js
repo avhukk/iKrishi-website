@@ -78,10 +78,15 @@ const cart = {
     <path d="M24 196 H220" stroke="#5b3e22" stroke-width="6"/>
     ${chip('weather → price', 20, 226)}`,
 
-  rtraining: `${[['Σ',0,'#5b21b6'],['ML',1,'#7e22ce'],['DL',2,'#b0175d'],['AI',3,'#c8102e']].map(([t,i,c])=>`<rect x="${26+i*48}" y="${168-i*34}" width="46" height="${36+i*34}" rx="6" fill="${c}"/><text x="${49+i*48}" y="${194-i*34}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="${t==='Σ'?22:17}" font-weight="800" fill="#fff">${t}</text>`).join('')}
-    <path d="M30 150 C 70 130, 110 96, 190 52" stroke="#f4b52a" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
-    <g transform="translate(196 44)"><path d="M0 0 l24 9 -24 9 -24 -9z" fill="#f4b52a"/><path d="M-13 5 v11 c8 6 18 6 26 0 v-11" fill="#f4b52a"/></g>
-    ${chip('R · 1–3 months', 20, 226)}`,
+  rtraining: `<rect x="30" y="18" width="180" height="112" rx="10" fill="#10201a" stroke="#4cc163" stroke-width="2"/>
+    <path d="M74 98 C 42 82, 42 46, 74 28 C 106 46, 106 82, 74 98Z" fill="#2f9e44"/><path d="M74 98 V36 M74 58 L60 48 M74 72 L88 60" stroke="#8fe39f" stroke-width="2" fill="none"/>
+    <circle cx="66" cy="66" r="4" fill="#c98a4b"/>
+    <path d="M100 63 h18" stroke="#f4b52a" stroke-width="3"/><path d="M114 57 l8 6 -8 6" fill="none" stroke="#f4b52a" stroke-width="3"/>
+    ${(()=>{const L=[[3,138],[4,162],[2,188]];const P=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,63+(i-(n-1)/2)*18]));let e='';for(let k=0;k<2;k++)for(const p of P[k])for(const q of P[k+1])e+=`<path d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="#3d6b55" stroke-width="1.2"/>`;return e+P.map((c,k)=>c.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="${k===2?'#ff6b6b':'#c4b5fd'}"/>`).join('')).join('');})()}
+    <rect x="44" y="108" width="22" height="7" rx="3" fill="#7e22ce"/><rect x="70" y="108" width="40" height="7" rx="3" fill="#4cc163"/><rect x="114" y="108" width="28" height="7" rx="3" fill="#f4b52a"/><rect x="146" y="108" width="48" height="7" rx="3" fill="#9cc3da"/>
+    <path d="M112 130 v12 M100 142 h24" stroke="#3d6b55" stroke-width="3" stroke-linecap="round"/>
+    ${[[52,'#7e22ce'],[98,'#c8102e'],[144,'#23883b'],[190,'#b0175d']].map(([x,c])=>`<g transform="translate(${x} 0)"><circle cx="0" cy="170" r="11" fill="${c}"/><path d="M-20 206 c0 -18 9 -26 20 -26 s20 8 20 26z" fill="${c}"/><rect x="-16" y="190" width="32" height="18" rx="3" fill="#cfd8d3"/><rect x="-13" y="193" width="26" height="12" rx="2" fill="#10201a"/><path d="M-9 197 h10 M-9 201 h16" stroke="#4cc163" stroke-width="2"/></g>`).join('')}
+    ${chip('R · 1–3 months', 20, 230)}`,
   rweather: `<path d="M34 196 H214 M34 196 V40" stroke="#3d6b55" stroke-width="2"/>${[1,2,3,4,5,6,7].map(d=>`<path d="M${34+d*25} 196 v5" stroke="#3d6b55" stroke-width="2"/>`).join('')}
     ${[['#9cc3da',112,0],['#4cc163',98,6],['#ff6b6b',126,10],['#f4b52a',72,-4]].map(([c,k,o],i)=>`<path d="${[1,2,3,4,5,6,7].map((d,j)=>`${j?'L':'M'}${34+d*25} ${56+o+Math.pow((d-1)/6,1.5)*k}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${i===3?5:2.5}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
     ${[1,2,3,4,5,6,7].map(d=>`<circle cx="${34+d*25}" cy="${52+Math.pow((d-1)/6,1.5)*72}" r="4" fill="#f4b52a"/>`).join('')}
