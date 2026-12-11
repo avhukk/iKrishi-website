@@ -10,3 +10,6 @@ body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:#10201a}
 .demo-card:hover{transform:translateY(-3px);border-color:var(--leaf);box-shadow:none}
 .tool-panel h2,.list-card h3,.demo-card h3{color:#10201a}
 .msg{background:#f2f7f3;color:#4b5f56}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ph-art{height:clamp(170px,22vw,240px);border-radius:16px;overflow:hidden;background:#0a2a1d;padding:8px}.ph-art svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.ph-grid{grid-template-columns:1fr}.ph-art{display:none}}

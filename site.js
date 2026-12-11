@@ -57,16 +57,152 @@ const art = {
   iot: `<rect width="400" height="200" fill="#0a2a1d"/><rect y="150" width="400" height="50" fill="#5b3e22"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${30+i*48} 150 q-8 -30 0 -50 q8 20 0 50" fill="#4cc163"/>`).join('')}<rect x="190" y="70" width="10" height="110" fill="#cfd8d3"/><rect x="172" y="58" width="46" height="26" rx="5" fill="#fff"/><circle cx="208" cy="71" r="4" fill="#4cc163"/>${[1,2,3].map(r=>`<path d="M${195-r*18} ${50-r*4} a${r*20} ${r*20} 0 0 1 ${r*36} 0" fill="none" stroke="#f4b52a" stroke-width="3" opacity="${1-r*.25}"/>`).join('')}`,
   res: `<rect width="400" height="200" fill="#0a2a1d"/>${[0,1,2].map(i=>`<g transform="translate(${90+i*80} ${30+i*10})"><rect width="120" height="150" rx="6" fill="${['#123d2b','#18513a','#eaf4ee'][i]}" stroke="#2f7a48" stroke-width="2"/>${[0,1,2,3,4,5].map(l=>`<rect x="14" y="${22+l*18}" width="${l==0?70:92-(l%3)*14}" height="${l==0?10:6}" rx="2" fill="${i==2?(l==0?'#0f3b2a':'#7a9a88'):'#2f7a48'}"/>`).join('')}</g>`).join('')}`
 };
+/* Course thumbnails: one illustration per R programme */
+const chip = (t, x, y, w) => `<g transform="translate(${x} ${y})"><rect x="0" y="-15" width="${w || t.length*9.6+22}" height="26" rx="13" fill="#10201a" stroke="#4cc163" stroke-width="1.5"/><text x="11" y="3.5" font-family="${/[^\x00-\x7F∂·]/.test(t) ? 'Noto Sans Kannada,sans-serif' : 'ui-monospace,Menlo,Consolas,monospace'}" font-size="15" font-weight="700" fill="#b9f5c6">${t}</text></g>`;
+const cart = {
+
+  rclimate: `<path d="M30 196 H214 M30 196 V36" stroke="#3d6b55" stroke-width="2"/>
+    ${Array.from({length:30},(_,i)=>{const h=40+((i*37)%29)+i*1.4;return `<rect x="${32+i*4.2}" y="${196-h}" width="3.2" height="${h}" fill="#3b82c4" opacity=".75"/>`}).join('')}
+    <path d="M32 152 L158 128" stroke="#f4b52a" stroke-width="3"/>
+    <path d="M158 128 C 180 120, 196 108, 214 96" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+    <path d="M158 128 C 180 112, 196 92, 214 74 L214 118 C 196 124, 180 130, 158 128Z" fill="#ff6b6b" fill-opacity=".22"/>
+    <path d="M158 40 V196" stroke="#eaf4ee" stroke-width="1.5" stroke-dasharray="3 5"/>
+    ${chip('rainfall · CMIP6', 20, 226)}`,
+  rmarket: `<g transform="translate(26 38)"><ellipse cx="26" cy="20" rx="28" ry="13" fill="#eaf4ee"/><circle cx="16" cy="12" r="11" fill="#eaf4ee"/><circle cx="34" cy="9" r="14" fill="#eaf4ee"/>${[10,24,38].map(x=>`<path d="M${x} 38 l-4 9" stroke="#9cc3da" stroke-width="2.5" stroke-linecap="round"/>`).join('')}</g>
+    <path d="M60 116 C 64 150, 74 162, 92 170" stroke="#8fe39f" stroke-width="3" fill="none"/><path d="M86 164 l8 7 -10 2" fill="none" stroke="#8fe39f" stroke-width="3"/>
+    <path d="M100 196 q-8 -30 0 -50 q8 20 0 50" fill="#4cc163"/><path d="M118 196 q-8 -36 0 -60 q8 24 0 60" fill="#4cc163"/>
+    <path d="M138 156 C 150 140, 160 128, 176 120" stroke="#8fe39f" stroke-width="3" fill="none"/>
+    <rect x="160" y="46" width="62" height="70" rx="8" fill="#10201a" stroke="#4cc163" stroke-width="1.5"/>
+    <polyline points="168,100 180,86 190,92 202,70 214,62" fill="none" stroke="#f4b52a" stroke-width="3"/>
+    <text x="191" y="62" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="13" font-weight="800" fill="#f4b52a">&#8377;</text>
+    <path d="M24 196 H220" stroke="#5b3e22" stroke-width="6"/>
+    ${chip('weather → price', 20, 226)}`,
+
+  rtraining: `${[['Σ',0,'#5b21b6'],['ML',1,'#7e22ce'],['DL',2,'#b0175d'],['AI',3,'#c8102e']].map(([t,i,c])=>`<rect x="${26+i*48}" y="${168-i*34}" width="46" height="${36+i*34}" rx="6" fill="${c}"/><text x="${49+i*48}" y="${194-i*34}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="${t==='Σ'?22:17}" font-weight="800" fill="#fff">${t}</text>`).join('')}
+    <path d="M30 150 C 70 130, 110 96, 190 52" stroke="#f4b52a" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+    <g transform="translate(196 44)"><path d="M0 0 l24 9 -24 9 -24 -9z" fill="#f4b52a"/><path d="M-13 5 v11 c8 6 18 6 26 0 v-11" fill="#f4b52a"/></g>
+    ${chip('R · 1–3 months', 20, 226)}`,
+  rweather: `<path d="M34 196 H214 M34 196 V40" stroke="#3d6b55" stroke-width="2"/>${[1,2,3,4,5,6,7].map(d=>`<path d="M${34+d*25} 196 v5" stroke="#3d6b55" stroke-width="2"/>`).join('')}
+    ${[['#9cc3da',112,0],['#4cc163',98,6],['#ff6b6b',126,10],['#f4b52a',72,-4]].map(([c,k,o],i)=>`<path d="${[1,2,3,4,5,6,7].map((d,j)=>`${j?'L':'M'}${34+d*25} ${56+o+Math.pow((d-1)/6,1.5)*k}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${i===3?5:2.5}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+    ${[1,2,3,4,5,6,7].map(d=>`<circle cx="${34+d*25}" cy="${52+Math.pow((d-1)/6,1.5)*72}" r="4" fill="#f4b52a"/>`).join('')}
+    <g transform="translate(178 30)"><path d="M0 0 h28 l-4 46 h-20z" fill="none" stroke="#eaf4ee" stroke-width="2.5"/><path d="M4.5 26 h19 l-2 18 h-15z" fill="#3b82c4"/><path d="M14 -16 c-6 8 -6 12 0 14 c6 -2 6 -6 0 -14z" fill="#9cc3da"/></g>
+    ${chip('forecast skill', 20, 226)}`,
+  rsat: `${[0,1,2].map(i=>`<g transform="translate(${28+i*16} ${30+i*12})"><polygon points="0,22 52,0 104,22 52,44" fill="${['#a6d96a','#66bd63','#1a9850'][i]}" stroke="#0a2a1d" stroke-width="2"/></g>`).join('')}
+    <path d="M30 196 H214" stroke="#3d6b55" stroke-width="2"/>
+    <path d="M30 186 C 70 186, 84 180, 100 150 S 130 86, 150 86 S 186 150, 214 182" fill="none" stroke="#8fe39f" stroke-width="4"/>
+    <path d="M30 186 C 70 186, 84 180, 100 150 S 130 86, 150 86 S 186 150, 214 182 L214 196 L30 196Z" fill="#2f9e44" fill-opacity=".3"/>
+    ${[[90,168,'#4cc163'],[150,86,'#f4b52a'],[204,176,'#c98a4b']].map(([x,y,c])=>`<path d="M${x} ${y} V196" stroke="${c}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#0a2a1d" stroke-width="2"/>`).join('')}
+    <g transform="translate(192 40) rotate(-18)"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#eaf4ee"/><rect x="-31" y="-4" width="19" height="8" fill="#3b82c4"/><rect x="12" y="-4" width="19" height="8" fill="#3b82c4"/></g>
+    ${chip('crop phenology', 20, 226)}`,
+  ranalytics: `<path d="M40 196 H214 M40 196 V30" stroke="#3d6b55" stroke-width="2"/>
+    <path d="M44 192 L210 34" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="6 6"/>
+    ${[[60,178],[74,170],[88,150],[96,160],[110,138],[122,128],[134,124],[144,104],[156,100],[166,86],[178,82],[190,62],[200,56],[118,144],[150,112]].map(([x,y],i)=>`<circle cx="${x}" cy="${y+((i*37)%17-8)}" r="5" fill="#eaf4ee" fill-opacity=".9"/>`).join('')}
+    ${[[0,64],[1,46],[2,30]].map(([i,w])=>`<rect x="52" y="${40+i*14}" width="${w}" height="9" rx="3" fill="${['#f4b52a','#4cc163','#9cc3da'][i]}"/>`).join('')}
+    ${chip('yield model', 20, 226)}`,
+  riot: `<path d="M0 108 H240" stroke="#4cc163" stroke-width="3"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${18+i*34} 108 q-7 -26 0 -44 q7 18 0 44" fill="#4cc163"/>`).join('')}
+    <rect x="0" y="110" width="240" height="30" fill="#6b4a2a"/><rect x="0" y="140" width="240" height="30" fill="#5b3e22"/><rect x="0" y="170" width="240" height="30" fill="#4a3219"/>
+    <rect x="96" y="74" width="8" height="116" rx="3" fill="#cfd8d3"/><rect x="84" y="60" width="32" height="20" rx="4" fill="#eaf4ee"/><circle cx="108" cy="70" r="3.5" fill="#4cc163"/>
+    ${[124,154,184].map((y,i)=>`<circle cx="100" cy="${y}" r="7" fill="#f4b52a" stroke="#10201a" stroke-width="2"/><path d="M110 ${y} h${[52,40,30][i]}" stroke="#f4b52a" stroke-width="3" stroke-linecap="round"/>`).join('')}
+    ${[1,2].map(r=>`<path d="M${100-r*14} ${54-r*5} a${r*18} ${r*18} 0 0 1 ${r*28} 0" fill="none" stroke="#9cc3da" stroke-width="2.5"/>`).join('')}
+    <path d="M196 30 v40 M186 70 h20 M188 36 l8 -6 8 6" stroke="#eaf4ee" stroke-width="2.5" fill="none"/><path d="M120 46 Q 160 20 190 34" stroke="#9cc3da" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    ${chip('soil sensing', 20, 226)}`,
+
+  training: `<rect x="22" y="30" width="196" height="128" rx="10" fill="#10201a" stroke="#4cc163" stroke-width="2"/>
+    ${[['#5b21b6',58,78],['#c8102e',98,78],['#23883b',138,78],['#3b82c4',178,78],['#f4b52a',78,118],['#7e22ce',118,118],['#0f7a8a',158,118]].map(([c,x,y])=>`<path d="M${x} ${y-20}l17 10v20l-17 10l-17-10v-20z" fill="${c}" stroke="#eaf4ee" stroke-width="1.5"/>`).join('')}
+    <path d="M100 158 l-14 26 M140 158 l14 26 M80 184h80" stroke="#4cc163" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(184 26)"><path d="M0 0 l26 10 -26 10 -26 -10z" fill="#f4b52a"/><path d="M-14 6 v12 c8 6 20 6 28 0 v-12" fill="#f4b52a"/><path d="M22 9 v14" stroke="#f4b52a" stroke-width="2"/></g>
+    ${chip('library(ikrishi)', 20, 222)}`,
+  research: `${Array.from({length:5},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${22+c*30}" y="${40+r*30}" width="28" height="28" rx="3" fill="${['#2f6b2c','#3f8f3a','#5aa84a','#7cb35a','#a7c46a','#c9b86a'][(r*2+c*3)%6]}"/>`).join('')).join('')}
+    <circle cx="150" cy="104" r="46" fill="#0a2a1d" fill-opacity=".55" stroke="#eaf4ee" stroke-width="6"/>
+    <path d="M118 120 l14 -14 12 8 22 -26" stroke="#f4b52a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M184 138 l30 30" stroke="#eaf4ee" stroke-width="12" stroke-linecap="round"/>
+    ${chip('applied AI', 20, 222)}`,
+  demos: `<rect x="22" y="28" width="196" height="160" rx="10" fill="#eaf4ee"/><rect x="22" y="28" width="196" height="24" rx="10" fill="#c4d9cc"/>
+    <circle cx="38" cy="40" r="4.5" fill="#ff6b6b"/><circle cx="52" cy="40" r="4.5" fill="#f4b52a"/><circle cx="66" cy="40" r="4.5" fill="#4cc163"/>
+    ${['#3b82c4','#23883b','#f59e0b','#c8102e'].map((c,k)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${[0,1,2,3,4,5,6].map(i=>`${38+i*26},${130-Math.sin(i*.9+k*.8)*24-k*5}`).join(' ')}"/>`).join('')}
+    ${[0,1,2,3,4,5,6].map(i=>`<rect x="${32+i*26}" y="${178-[8,18,6,26,12,4,16][i]}" width="12" height="${[8,18,6,26,12,4,16][i]}" fill="#3b82c4" opacity=".7"/>`).join('')}
+    <circle cx="186" cy="80" r="18" fill="#c8102e"/><path d="M180 70 l15 10 -15 10z" fill="#fff"/>
+    ${chip('live demos', 20, 222)}`,
+  farmers: `<circle cx="62" cy="58" r="22" fill="#f4b52a"/>${Array.from({length:8},(_,i)=>`<path d="M${62+Math.cos(i*.785)*30} ${58+Math.sin(i*.785)*30} L${62+Math.cos(i*.785)*40} ${58+Math.sin(i*.785)*40}" stroke="#f4b52a" stroke-width="3" stroke-linecap="round"/>`).join('')}
+    <g transform="translate(124 44)"><ellipse cx="40" cy="30" rx="44" ry="20" fill="#eaf4ee"/><circle cx="24" cy="20" r="18" fill="#eaf4ee"/><circle cx="52" cy="14" r="22" fill="#eaf4ee"/>${[14,34,54,74].map((x,i)=>`<path class="drop" style="animation-delay:${i*.25}s" d="M${x} 56 l-5 12" stroke="#9cc3da" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
+    <path d="M10 196 C 70 150, 170 150, 232 196 Z" fill="#2f9e44"/>${[0,1,2,3,4].map(i=>`<path d="M${30+i*44} 196 C ${60+i*28} 170, ${90+i*14} 162, 120 158" stroke="#8fe39f" stroke-width="2" fill="none"/>`).join('')}
+    <g transform="translate(196 120)"><rect x="-6" y="-30" width="12" height="44" rx="6" fill="#eaf4ee"/><circle cy="18" r="10" fill="#c8102e"/><rect x="-2.5" y="-14" width="5" height="30" fill="#c8102e"/></g>
+    ${chip('ಹವಾಮಾನ ಸೂಚನೆ', 20, 222, 132)}`,
+  about: `<circle cx="120" cy="104" r="78" fill="none" stroke="#c4b5fd" stroke-width="4"/>
+    ${[0,1,2,3,4].map(k=>`<path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="${['#d7263d','#9d1f74','#6a1fb0','#9d1f74','#d7263d'][k]}" transform="translate(120 104) rotate(${k*72}) scale(1.05)"/>`).join('')}
+    <circle cx="120" cy="104" r="10" fill="#fff"/><circle cx="120" cy="104" r="5.5" fill="#d7263d"/>
+    <g><animateTransform attributeName="transform" type="rotate" from="0 120 104" to="360 120 104" dur="6s" repeatCount="indefinite"/><circle cx="120" cy="26" r="10" fill="#d7263d" stroke="#fff" stroke-width="3"/></g>
+    ${chip('Dharwad · India', 20, 222)}`,
+  weather: `${['#9cc3da','#4cc163','#f4b52a','#ff6b6b'].map((c,k)=>`<polyline fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" points="${[0,1,2,3,4,5,6].map(i=>`${30+i*30},${140-Math.sin(i*.9+k*.7)*30-k*7}`).join(' ')}"/>`).join('')}
+    ${[0,1,2,3,4,5,6].map(i=>`<rect x="${23+i*30}" y="${196-[10,26,8,40,18,4,22][i]}" width="14" height="${[10,26,8,40,18,4,22][i]}" rx="2" fill="#3b82c4"/>`).join('')}
+    <g transform="translate(150 22)"><ellipse cx="30" cy="22" rx="32" ry="15" fill="#eaf4ee"/><circle cx="18" cy="14" r="13" fill="#eaf4ee"/><circle cx="40" cy="10" r="17" fill="#eaf4ee"/></g>
+    ${chip('forecast skill', 20, 222)}`,
+  analytics: `<path d="M28 196 H220 M28 196 V36" stroke="#3d6b55" stroke-width="2"/>
+    <path d="M30 186 C 80 176, 110 140, 140 120 S 190 66, 214 50 L214 196 L30 196Z" fill="#2f9e44" fill-opacity=".45"/>
+    <path d="M30 186 C 80 176, 110 140, 140 120 S 190 66, 214 50" fill="none" stroke="#8fe39f" stroke-width="4"/>
+    <path d="M30 192 C 80 186, 110 158, 140 142 S 190 96, 214 84 M30 176 C 80 162, 110 122, 140 98 S 190 40, 214 22" fill="none" stroke="#8fe39f" stroke-width="1.5" stroke-dasharray="5 5"/>
+    ${[[50,180],[80,170],[106,150],[128,130],[160,104],[186,80]].map(([x,y])=>`<circle cx="${x}" cy="${y+((x*7)%13-6)}" r="5" fill="#eaf4ee"/>`).join('')}<circle cx="214" cy="50" r="8" fill="#f4b52a"/>
+    ${chip('predict()', 20, 222)}`,
+  iot: `<path d="M0 190 H240 V244 H0Z" fill="#5b3e22"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${22+i*32} 190 q-9 -32 0 -54 q9 22 0 54" fill="#4cc163"/>`).join('')}
+    <rect x="114" y="84" width="12" height="112" fill="#cfd8d3"/><rect x="94" y="66" width="52" height="30" rx="6" fill="#eaf4ee"/><circle cx="134" cy="81" r="5" fill="#4cc163"/><rect x="102" y="76" width="22" height="10" rx="2" fill="#10201a"/>
+    ${[1,2,3].map(r=>`<path d="M${120-r*20} ${58-r*6} a${r*24} ${r*24} 0 0 1 ${r*40} 0" fill="none" stroke="#f4b52a" stroke-width="3.5" opacity="${1-r*.22}"/>`).join('')}
+    ${chip('soil_moisture', 20, 222)}`,
+  veg: `<path d="M120 192 C 54 160, 50 84, 120 30 C 190 84, 186 160, 120 192Z" fill="url(#vg)"/>
+    <defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d7372f"/><stop offset=".5" stop-color="#f4d03f"/><stop offset="1" stop-color="#1a9850"/></linearGradient></defs>
+    <path d="M120 192 V44" stroke="#0a2a1d" stroke-width="2.5" opacity=".5"/>
+    <g transform="translate(186 70)"><rect x="-26" y="-18" width="52" height="36" rx="8" fill="#10201a" stroke="#4cc163" stroke-width="1.5"/><text x="0" y="6" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#b9f5c6">0.72</text></g>
+    ${chip('NDVI', 20, 222)}`,
+  math: `<path d="M30 200V36M30 200h190" stroke="#3d6b55" stroke-width="2"/>
+    <path d="M40 60 C 80 205, 150 205, 210 70" fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 92 L 168 196" stroke="#f4b52a" stroke-width="3" stroke-dasharray="6 5"/>
+    ${[[58,104],[82,146],[104,170],[124,181]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${7-i}" fill="#ff6b6b"/>`).join('')}
+    <path d="M124 181 m-6 -4 l6 4 l-6 4" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+    <g font-family="Georgia,serif" fill="#eaf4ee"><text x="150" y="58" font-size="34">&#8721;</text><text x="182" y="58" font-size="34" font-style="italic">&#8747;</text></g>
+    <g fill="none" stroke="#9fd3ae" stroke-width="2"><path d="M44 40h-6v42h6M96 40h6v42h-6"/></g>
+    <g font-family="ui-monospace,monospace" font-size="12" fill="#9fd3ae"><text x="46" y="56">2 -1</text><text x="46" y="74">0  3</text></g>
+    ${chip('∂L/∂w', 120, 222)}`,
+  ml: `${[[40,52,'#4cc163'],[62,80,'#4cc163'],[48,110,'#4cc163'],[84,58,'#4cc163'],[76,126,'#4cc163'],[56,150,'#4cc163'],[96,98,'#4cc163']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`).join('')}
+    ${[[150,60],[176,90],[196,52],[160,130],[200,140],[182,170],[140,176]].map(([x,y])=>`<path d="M${x} ${y-8}l8 14h-16z" fill="#f4b52a"/>`).join('')}
+    <path d="M118 30 V118 H222 M118 118 V196" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+    <rect x="18" y="26" width="208" height="176" rx="8" fill="none" stroke="#3d6b55" stroke-width="2"/>
+    <g fill="#10201a" stroke="#c4b5fd" stroke-width="2"><circle cx="118" cy="30" r="9"/><circle cx="170" cy="118" r="8"/></g>
+    ${chip('fit(wf)', 20, 222)}`,
+  dl: `${(()=>{const L=[[3,40],[5,95],[5,150],[2,205]];const P=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,118+(i-(n-1)/2)*34]));let e='';for(let k=0;k<P.length-1;k++)for(const a of P[k])for(const b of P[k+1])e+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#3d6b55" stroke-width="1.4"/>`;
+      const hot=[[P[0][1],P[1][2]],[P[1][2],P[2][1]],[P[2][1],P[3][0]]].map(([a,b])=>`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#f4b52a" stroke-width="3"/>`).join('');
+      const n=P.map((col,k)=>col.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="${k===0?'#4cc163':k===P.length-1?'#ff6b6b':'#c4b5fd'}" stroke="#0a2a1d" stroke-width="3"/>`).join('')).join('');return e+hot+n;})()}
+    ${chip('layer_dense()', 20, 222)}`,
+  cv: `<g opacity=".35" stroke="#3d6b55" stroke-width="1">${Array.from({length:11},(_,i)=>`<path d="M${20+i*20} 20V200M20 ${20+i*18}H220"/>`).join('')}</g>
+    <path d="M120 196 C 52 160, 46 82, 120 28 C 194 82, 188 160, 120 196Z" fill="#2f9e44" stroke="#8fe39f" stroke-width="2.5"/>
+    <path d="M120 196 V40 M120 90 L90 70 M120 120 L150 96 M120 150 L88 128" stroke="#8fe39f" stroke-width="2" fill="none"/>
+    ${[[98,104,9],[144,138,7],[106,150,6],[138,74,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8a5a2b" stroke="#f4d03f" stroke-width="2"/>`).join('')}
+    <rect x="80" y="86" width="40" height="38" fill="none" stroke="#f4b52a" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <rect x="80" y="68" width="62" height="18" rx="3" fill="#f4b52a"/><text x="85" y="81" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1b1404">rust 0.94</text>
+    ${chip('nn_conv2d()', 20, 222)}`,
+  geo: `${Array.from({length:6},(_,r)=>Array.from({length:6},(_,c)=>{const v=['#1a9850','#66bd63','#a6d96a','#d9ef8b','#fee08b','#fdae61'][(r*3+c*5)%6];return `<polygon points="${120+(c-r)*20},${88+(c+r)*11} ${140+(c-r)*20},${99+(c+r)*11} ${120+(c-r)*20},${110+(c+r)*11} ${100+(c-r)*20},${99+(c+r)*11}" fill="${v}" stroke="#0a2a1d" stroke-width="1"/>`}).join('')).join('')}
+    <path d="M150 34 L 96 150 M150 34 L 186 150" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <g transform="translate(150 34) rotate(-18)"><rect x="-10" y="-7" width="20" height="14" rx="2" fill="#eaf4ee"/><rect x="-36" y="-5" width="22" height="10" fill="#3b82c4"/><rect x="14" y="-5" width="22" height="10" fill="#3b82c4"/></g>
+    <path d="M30 60 q20 -14 40 0 t40 0" stroke="#9cc3da" stroke-width="2" fill="none"/><circle cx="46" cy="40" r="10" fill="#f4b52a"/>
+    ${chip('sits_cube()', 20, 222)}`,
+  genai: `<rect x="128" y="34" width="70" height="88" rx="6" fill="#eaf4ee" transform="rotate(8 163 78)"/><rect x="118" y="40" width="70" height="88" rx="6" fill="#ffffff"/>
+    ${[0,1,2,3,4].map(i=>`<rect x="128" y="${54+i*13}" width="${i===2?50:40}" height="5" rx="2" fill="${i===2?'#f4b52a':'#9fb7a8'}"/>`).join('')}
+    <path d="M30 60 h76 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-56 l-14 12 v-12 h-6 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#c4b5fd"/>
+    <path d="M60 128 h120 a10 10 0 0 1 10 10 v30 a10 10 0 0 1 -10 10 h-6 v12 l-14 -12 h-100 a10 10 0 0 1 -10 -10 v-30 a10 10 0 0 1 10 -10z" fill="#4cc163"/>
+    ${[0,1].map(i=>`<rect x="40" y="${72+i*12}" width="${i?40:60}" height="5" rx="2" fill="#4c1d95"/>`).join('')}${[0,1,2].map(i=>`<rect x="66" y="${140+i*11}" width="${[100,80,60][i]}" height="5" rx="2" fill="#0a2a1d"/>`).join('')}
+    <path d="M168 128 l-8 -8" stroke="#f4b52a" stroke-width="3"/><path d="M196 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#f4b52a"/>
+    ${chip('chat$chat()', 20, 222)}`
+};
+document.querySelectorAll('[data-cart]').forEach(el => el.innerHTML = `<svg viewBox="0 0 240 244" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${cart[el.dataset.cart] || ''}</svg>`);
+
 document.querySelectorAll('[data-art]').forEach(el => el.innerHTML = `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[el.dataset.art]}</svg>`);
 
 const verts = [
-  ['training.html','edu','AI Training for Agriculture','Faculty development and AI programmes for agricultural institutions.','on','Active'],
-  ['research.html#weather','wx','Weather Advisory','Comparing forecast models to give district and field-level advice.','rs','Research'],
-  ['research.html#satellite','sat','Satellite Imagery','Crop monitoring from Sentinel-2 imagery and vegetation indices.','pl','Planned'],
-  ['research.html#analytics','an','Analytics','Yield, pest and soil models built on weather and satellite data.','pl','Planned'],
-  ['research.html#iot','iot','IoT Applications','Field sensors that give our models ground truth.','pl','Planned']
+  ['training.html','rtraining','AI Training for Agriculture','Faculty development and AI programmes for agricultural institutions.','on','Active'],
+  ['research.html#weather','rweather','Weather Advisory','Comparing forecast models to give district and field-level advice.','rs','Research'],
+  ['research.html#satellite','rsat','Satellite Imagery','Crop monitoring from Sentinel-2 imagery and vegetation indices.','pl','Planned'],
+  ['research.html#analytics','ranalytics','Analytics','Yield, pest and soil models built on weather and satellite data.','pl','Planned'],
+  ['research.html#iot','riot','IoT Applications','Field sensors that give our models ground truth.','pl','Planned']
 ];
-const vg = document.getElementById('vgrid'); if (vg) vg.innerHTML = verts.map(v => `<a class="vc" href="${v[0]}"><div class="th"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v[1]]}</svg></div><div class="bd"><span class="pill ${v[4]}">${v[5]}</span><h3>${v[2]}</h3><p>${v[3]}</p><span class="go">Explore</span></div></a>`).join('');
+const vg = document.getElementById('vgrid'); if (vg) vg.innerHTML = verts.map(v => `<a class="vc" href="${v[0]}"><div class="th"><svg viewBox="0 0 240 244" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${cart[v[1]]}</svg></div><div class="bd"><span class="pill ${v[4]}">${v[5]}</span><h3>${v[2]}</h3><p>${v[3]}</p><span class="go">Explore</span></div></a>`).join('');
 
 const topics = [
   ['Machine learning for agricultural and life sciences','Faculty, postgraduates','3 to 5 days'],
@@ -79,9 +215,9 @@ const topics = [
 const tp = document.getElementById('topics'); if (tp) tp.innerHTML = topics.map(t => `<tr><td data-l="Topic">${t[0]}</td><td data-l="Who It Suits">${t[1]}</td><td data-l="Length" style="white-space:nowrap">${t[2]}</td></tr>`).join('');
 
 const agenda = [
-  ['Field-based weather advisory: model comparison for Karnataka','<span class="pill rs">Research Stage</span>','Journal paper, open method'],
-  ['District-level crop yield prediction','<span class="pill rs">In Development</span>','Published after validation'],
-  ['Satellite crop monitoring with vegetation indices','<span class="pill pl">Planned</span>','Demo and paper'],
+  ['Field-based weather advisory: model comparison for Karnataka','<span class="pill rs">Research Stage</span>','District-level guidance on forecast reliability'],
+  ['District-level crop yield prediction','<span class="pill rs">In Development</span>','Validated yield models'],
+  ['Satellite crop monitoring with vegetation indices','<span class="pill pl">Planned</span>','Crop condition maps and demos'],
   ['AI education outcomes in agricultural institutions','<span class="pill on">Ongoing</span>','Programme reports']
 ];
 const ag = document.getElementById('agenda'); if (ag) ag.innerHTML = agenda.map(a => `<tr><td data-l="Theme">${a[0]}</td><td data-l="Status">${a[1]}</td><td data-l="Output">${a[2]}</td></tr>`).join('');
@@ -104,7 +240,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 const here = (location.pathname.split('/').pop() || 'index.html').replace(/^$/, 'index.html');
 document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here.startsWith('demo') && h === 'demos.html')) a.setAttribute('aria-current', 'page'); });
 /* Old single-page links such as /#weather go to the new pages */
-const OLD = {'home': 'index.html', 'training': 'training.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'about.html#contact', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
+const OLD = {'home': 'index.html', 'training': 'training.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'research.html#collaborate', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
 const hh = location.hash.slice(1);
 if ((here === 'index.html') && OLD[hh] && hh !== 'home') location.replace(OLD[hh]);
 if (hh === 'home') history.replaceState(null, '', location.pathname);
