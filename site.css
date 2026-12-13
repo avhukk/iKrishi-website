@@ -279,6 +279,20 @@ nav a.kn-link{color:light-dark(#145d27,#a7e3b6);background:light-dark(#d9f3df,#1
 @media(max-width:900px){.phases{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.phases{grid-template-columns:1fr}.phases div{min-height:0;flex-direction:row;justify-content:space-between}.two{grid-template-columns:1fr}.wk{grid-template-columns:1fr;gap:6px}.wk .n b{display:inline;font-size:20px;margin-left:4px}}
 
+.adv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);margin-top:22px}
+.adv-ph img,.adv-mono{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 6px var(--soft),0 0 0 7px var(--line)}
+.adv-mono{display:grid;place-items:center;background:linear-gradient(135deg,var(--deep),#23883b);color:#f4b52a;font-weight:800;font-size:54px;letter-spacing:.04em}
+.adv-role{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;background:light-dark(#fff1cc,#3a2e0c);color:light-dark(#6b4a00,#f6d58a)}
+.adv h3{font-size:clamp(26px,3vw,34px);margin:10px 0 0}
+.adv-full{margin:2px 0 8px;color:var(--mut);font-weight:600}
+.adv-now{font-weight:800;color:var(--leaf);margin:0 0 12px}
+.adv h4{margin:18px 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.adv-cv{list-style:none;margin:0;padding:0;border-left:3px solid #f4b52a}
+.adv-cv li{padding:6px 0 6px 16px;display:flex;flex-direction:column;gap:2px}.adv-cv span{color:var(--mut);font-size:.94rem}
+.adv-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.adv-tags span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.adv-links{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.adv{grid-template-columns:1fr}.adv-ph img,.adv-mono{width:160px;height:160px;font-size:40px}}
 .oa{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
 .oa-poster{padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--bg);display:block}
 .oa-poster img{width:100%;display:block}

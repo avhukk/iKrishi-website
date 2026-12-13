@@ -258,7 +258,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 const here = (location.pathname.split('/').pop() || 'index.html').replace(/^$/, 'index.html');
 document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here.startsWith('demo') && h === 'demos.html') || ((here === 'past-programmes.html' || here.startsWith('course-')) && h === 'training.html' && a.classList.contains('ddp'))) a.setAttribute('aria-current', 'page'); });
 /* Old single-page links such as /#weather go to the new pages */
-const OLD = {'home': 'index.html', 'training': 'training.html', 'past': 'past-programmes.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'research.html#collaborate', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
+const OLD = {'home': 'index.html', 'training': 'training.html', 'past': 'past-programmes.html', 'research': 'research.html', 'about': 'about.html', 'advisory': 'advisory.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'research.html#collaborate', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
 const hh = location.hash.slice(1);
 if ((here === 'index.html') && OLD[hh] && hh !== 'home') location.replace(OLD[hh]);
 if (hh === 'home') history.replaceState(null, '', location.pathname);
