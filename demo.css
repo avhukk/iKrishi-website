@@ -1,4 +1,4 @@
-:root{color-scheme:light;--navy:#10201a;--green2:#23883b;--muted:#4b5f56;--r:16px;--shadow:none}
+:root{--navy:#10201a;--green2:#23883b;--muted:#4b5f56;--r:16px;--shadow:none}
 body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:#10201a}
 .container{width:min(1240px,calc(100% - 2*max(5vw,16px)))}
 .page-hero{background:var(--deep);padding:clamp(22px,3vw,44px) 0}
@@ -13,3 +13,13 @@ body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:#10201a}
 .ph-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .ph-art{height:clamp(170px,22vw,240px);border-radius:16px;overflow:hidden;background:#0a2a1d;padding:8px}.ph-art svg{width:100%;height:100%;display:block}
 @media(max-width:700px){.ph-grid{grid-template-columns:1fr}.ph-art{display:none}}
+
+body{background:var(--bg);color:var(--ink)}
+.tool-panel h2,.list-card h3,.demo-card h3{color:var(--ink)}
+.msg{background:var(--soft);color:var(--mut)}
+.page-hero .eyebrow,.eyebrow{background:light-dark(#d9f3df,#173d26);color:light-dark(#145d27,#a7e3b6)}
+:root[data-theme=dark] .tool-panel,:root[data-theme=dark] .list-card,:root[data-theme=dark] .demo-card,:root[data-theme=dark] .step,:root[data-theme=dark] .resource,:root[data-theme=dark] .project,:root[data-theme=dark] .program-card,:root[data-theme=dark] .module,:root[data-theme=dark] .detail-card,:root[data-theme=dark] .stats-grid,:root[data-theme=dark] .learning-preview,:root[data-theme=dark] .btn-secondary,:root[data-theme=dark] .pills span,:root[data-theme=dark] .tool-badge{background:var(--soft)!important;color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] .section,:root[data-theme=dark] .method,:root[data-theme=dark] .resources,:root[data-theme=dark] .programs{background:var(--bg)}
+:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] textarea{background:var(--soft);color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] .chips small{background:var(--soft);color:var(--mut)}
+.msg.err{background:light-dark(#fef2f2,#3b1517);color:light-dark(#b91c1c,#fca5a5)}
