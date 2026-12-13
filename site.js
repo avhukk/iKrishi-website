@@ -61,6 +61,12 @@ const art = {
 const chip = (t, x, y, w) => `<g transform="translate(${x} ${y})"><rect x="0" y="-15" width="${w || t.length*9.6+22}" height="26" rx="13" fill="#10201a" stroke="#4cc163" stroke-width="1.5"/><text x="11" y="3.5" font-family="${/[^\x00-\x7F∂·]/.test(t) ? 'Noto Sans Kannada,sans-serif' : 'ui-monospace,Menlo,Consolas,monospace'}" font-size="15" font-weight="700" fill="#b9f5c6">${t}</text></g>`;
 const cart = {
 
+  past: `<rect x="40" y="26" width="160" height="118" rx="6" fill="#fffdf5" stroke="#d9c58a" stroke-width="3"/><rect x="50" y="36" width="140" height="98" rx="3" fill="none" stroke="#d9c58a" stroke-width="1.5"/>
+    <rect x="72" y="50" width="96" height="9" rx="3" fill="#0f3b2a"/><rect x="62" y="70" width="116" height="5" rx="2" fill="#9fb7a8"/><rect x="70" y="82" width="100" height="5" rx="2" fill="#9fb7a8"/><rect x="80" y="94" width="80" height="5" rx="2" fill="#9fb7a8"/>
+    <path d="M62 122 q12 -10 24 0" stroke="#5b21b6" stroke-width="2" fill="none"/><path d="M154 122 q12 -10 24 0" stroke="#5b21b6" stroke-width="2" fill="none"/>
+    <g transform="translate(170 132)"><path d="M-10 8 l-6 30 10 -6 6 10 4 -32z M10 8 l6 30 -10 -6 -6 10 -4 -32z" fill="#c8102e"/><circle r="18" fill="#f4b52a" stroke="#fff" stroke-width="3"/><path d="M-7 0 l5 5 9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+    <path d="M30 196 H214" stroke="#3d6b55" stroke-width="3"/>${[[50,'2025'],[120,''],[190,'2026']].map(([x,t],i)=>`<circle cx="${x}" cy="196" r="7" fill="${['#4cc163','#4cc163','#f4b52a'][i]}" stroke="#0a2a1d" stroke-width="2"/>`).join('')}
+    ${chip('delivered', 20, 228)}`,
   rclimate: `<path d="M30 196 H214 M30 196 V36" stroke="#3d6b55" stroke-width="2"/>
     ${Array.from({length:30},(_,i)=>{const h=40+((i*37)%29)+i*1.4;return `<rect x="${32+i*4.2}" y="${196-h}" width="3.2" height="${h}" fill="#3b82c4" opacity=".75"/>`}).join('')}
     <path d="M32 152 L158 128" stroke="#f4b52a" stroke-width="3"/>
@@ -238,14 +244,21 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 }
 
 
+/* Highlight the section in view in the on-page shortcut buttons */
+const jl = [...document.querySelectorAll('.jump a[href^="#"]')];
+if (jl.length && 'IntersectionObserver' in window) {
+  const map = new Map(jl.map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { jl.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+  map.forEach((a, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+}
 /* Demo pages light up Demos in the menu */
 /* Still logo for people who prefer less motion */
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.ik-mark').forEach(m => m.pauseAnimations());
 /* Current page in the menu */
 const here = (location.pathname.split('/').pop() || 'index.html').replace(/^$/, 'index.html');
-document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here.startsWith('demo') && h === 'demos.html')) a.setAttribute('aria-current', 'page'); });
+document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); if (h === here || (here.startsWith('demo') && h === 'demos.html') || ((here === 'past-programmes.html' || here.startsWith('course-')) && h === 'training.html' && a.classList.contains('ddp'))) a.setAttribute('aria-current', 'page'); });
 /* Old single-page links such as /#weather go to the new pages */
-const OLD = {'home': 'index.html', 'training': 'training.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'research.html#collaborate', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
+const OLD = {'home': 'index.html', 'training': 'training.html', 'past': 'past-programmes.html', 'research': 'research.html', 'about': 'about.html', 'farmers': 'farmers.html', 'roadmap': 'about.html#roadmap', 'contact': 'research.html#collaborate', 'education': 'training.html', 'weather': 'research.html#weather', 'satellite': 'research.html#satellite', 'analytics': 'research.html#analytics', 'iot': 'research.html#iot'};
 const hh = location.hash.slice(1);
 if ((here === 'index.html') && OLD[hh] && hh !== 'home') location.replace(OLD[hh]);
 if (hh === 'home') history.replaceState(null, '', location.pathname);
