@@ -92,7 +92,7 @@ const cart = {
     <rect x="44" y="108" width="22" height="7" rx="3" fill="#7e22ce"/><rect x="70" y="108" width="40" height="7" rx="3" fill="#4cc163"/><rect x="114" y="108" width="28" height="7" rx="3" fill="#f4b52a"/><rect x="146" y="108" width="48" height="7" rx="3" fill="#9cc3da"/>
     <path d="M112 130 v12 M100 142 h24" stroke="#3d6b55" stroke-width="3" stroke-linecap="round"/>
     ${[[52,'#7e22ce'],[98,'#c8102e'],[144,'#23883b'],[190,'#b0175d']].map(([x,c])=>`<g transform="translate(${x} 0)"><circle cx="0" cy="170" r="11" fill="${c}"/><path d="M-20 206 c0 -18 9 -26 20 -26 s20 8 20 26z" fill="${c}"/><rect x="-16" y="190" width="32" height="18" rx="3" fill="#cfd8d3"/><rect x="-13" y="193" width="26" height="12" rx="2" fill="#10201a"/><path d="M-9 197 h10 M-9 201 h16" stroke="#4cc163" stroke-width="2"/></g>`).join('')}
-    ${chip('R · 1–3 months', 20, 230)}`,
+    ${chip('Python · 1–3 months', 20, 230)}`,
   rweather: `<path d="M34 196 H214 M34 196 V40" stroke="#3d6b55" stroke-width="2"/>${[1,2,3,4,5,6,7].map(d=>`<path d="M${34+d*25} 196 v5" stroke="#3d6b55" stroke-width="2"/>`).join('')}
     ${[['#9cc3da',112,0],['#4cc163',98,6],['#ff6b6b',126,10],['#f4b52a',72,-4]].map(([c,k,o],i)=>`<path d="${[1,2,3,4,5,6,7].map((d,j)=>`${j?'L':'M'}${34+d*25} ${56+o+Math.pow((d-1)/6,1.5)*k}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${i===3?5:2.5}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
     ${[1,2,3,4,5,6,7].map(d=>`<circle cx="${34+d*25}" cy="${52+Math.pow((d-1)/6,1.5)*72}" r="4" fill="#f4b52a"/>`).join('')}
@@ -122,7 +122,7 @@ const cart = {
     ${[['#5b21b6',58,78],['#c8102e',98,78],['#23883b',138,78],['#3b82c4',178,78],['#f4b52a',78,118],['#7e22ce',118,118],['#0f7a8a',158,118]].map(([c,x,y])=>`<path d="M${x} ${y-20}l17 10v20l-17 10l-17-10v-20z" fill="${c}" stroke="#eaf4ee" stroke-width="1.5"/>`).join('')}
     <path d="M100 158 l-14 26 M140 158 l14 26 M80 184h80" stroke="#4cc163" stroke-width="3" stroke-linecap="round"/>
     <g transform="translate(184 26)"><path d="M0 0 l26 10 -26 10 -26 -10z" fill="#f4b52a"/><path d="M-14 6 v12 c8 6 20 6 28 0 v-12" fill="#f4b52a"/><path d="M22 9 v14" stroke="#f4b52a" stroke-width="2"/></g>
-    ${chip('library(ikrishi)', 20, 222)}`,
+    ${chip('import ikrishi', 20, 222)}`,
   research: `${Array.from({length:5},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${22+c*30}" y="${40+r*30}" width="28" height="28" rx="3" fill="${['#2f6b2c','#3f8f3a','#5aa84a','#7cb35a','#a7c46a','#c9b86a'][(r*2+c*3)%6]}"/>`).join('')).join('')}
     <circle cx="150" cy="104" r="46" fill="#0a2a1d" fill-opacity=".55" stroke="#eaf4ee" stroke-width="6"/>
     <path d="M118 120 l14 -14 12 8 22 -26" stroke="#f4b52a" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -177,30 +177,30 @@ const cart = {
     <path d="M118 30 V118 H222 M118 118 V196" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
     <rect x="18" y="26" width="208" height="176" rx="8" fill="none" stroke="#3d6b55" stroke-width="2"/>
     <g fill="#10201a" stroke="#c4b5fd" stroke-width="2"><circle cx="118" cy="30" r="9"/><circle cx="170" cy="118" r="8"/></g>
-    ${chip('fit(wf)', 20, 222)}`,
+    ${chip('model.fit()', 20, 222)}`,
   dl: `${(()=>{const L=[[3,40],[5,95],[5,150],[2,205]];const P=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,118+(i-(n-1)/2)*34]));let e='';for(let k=0;k<P.length-1;k++)for(const a of P[k])for(const b of P[k+1])e+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#3d6b55" stroke-width="1.4"/>`;
       const hot=[[P[0][1],P[1][2]],[P[1][2],P[2][1]],[P[2][1],P[3][0]]].map(([a,b])=>`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#f4b52a" stroke-width="3"/>`).join('');
       const n=P.map((col,k)=>col.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="${k===0?'#4cc163':k===P.length-1?'#ff6b6b':'#c4b5fd'}" stroke="#0a2a1d" stroke-width="3"/>`).join('')).join('');return e+hot+n;})()}
-    ${chip('layer_dense()', 20, 222)}`,
+    ${chip('nn.Linear()', 20, 222)}`,
   cv: `<g opacity=".35" stroke="#3d6b55" stroke-width="1">${Array.from({length:11},(_,i)=>`<path d="M${20+i*20} 20V200M20 ${20+i*18}H220"/>`).join('')}</g>
     <path d="M120 196 C 52 160, 46 82, 120 28 C 194 82, 188 160, 120 196Z" fill="#2f9e44" stroke="#8fe39f" stroke-width="2.5"/>
     <path d="M120 196 V40 M120 90 L90 70 M120 120 L150 96 M120 150 L88 128" stroke="#8fe39f" stroke-width="2" fill="none"/>
     ${[[98,104,9],[144,138,7],[106,150,6],[138,74,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8a5a2b" stroke="#f4d03f" stroke-width="2"/>`).join('')}
     <rect x="80" y="86" width="40" height="38" fill="none" stroke="#f4b52a" stroke-width="2.5" stroke-dasharray="5 4"/>
     <rect x="80" y="68" width="62" height="18" rx="3" fill="#f4b52a"/><text x="85" y="81" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1b1404">rust 0.94</text>
-    ${chip('nn_conv2d()', 20, 222)}`,
+    ${chip('nn.Conv2d()', 20, 222)}`,
   geo: `${Array.from({length:6},(_,r)=>Array.from({length:6},(_,c)=>{const v=['#1a9850','#66bd63','#a6d96a','#d9ef8b','#fee08b','#fdae61'][(r*3+c*5)%6];return `<polygon points="${120+(c-r)*20},${88+(c+r)*11} ${140+(c-r)*20},${99+(c+r)*11} ${120+(c-r)*20},${110+(c+r)*11} ${100+(c-r)*20},${99+(c+r)*11}" fill="${v}" stroke="#0a2a1d" stroke-width="1"/>`}).join('')).join('')}
     <path d="M150 34 L 96 150 M150 34 L 186 150" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 5"/>
     <g transform="translate(150 34) rotate(-18)"><rect x="-10" y="-7" width="20" height="14" rx="2" fill="#eaf4ee"/><rect x="-36" y="-5" width="22" height="10" fill="#3b82c4"/><rect x="14" y="-5" width="22" height="10" fill="#3b82c4"/></g>
     <path d="M30 60 q20 -14 40 0 t40 0" stroke="#9cc3da" stroke-width="2" fill="none"/><circle cx="46" cy="40" r="10" fill="#f4b52a"/>
-    ${chip('sits_cube()', 20, 222)}`,
+    ${chip('rasterio.open()', 20, 222)}`,
   genai: `<rect x="128" y="34" width="70" height="88" rx="6" fill="#eaf4ee" transform="rotate(8 163 78)"/><rect x="118" y="40" width="70" height="88" rx="6" fill="#ffffff"/>
     ${[0,1,2,3,4].map(i=>`<rect x="128" y="${54+i*13}" width="${i===2?50:40}" height="5" rx="2" fill="${i===2?'#f4b52a':'#9fb7a8'}"/>`).join('')}
     <path d="M30 60 h76 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-56 l-14 12 v-12 h-6 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#c4b5fd"/>
     <path d="M60 128 h120 a10 10 0 0 1 10 10 v30 a10 10 0 0 1 -10 10 h-6 v12 l-14 -12 h-100 a10 10 0 0 1 -10 -10 v-30 a10 10 0 0 1 10 -10z" fill="#4cc163"/>
     ${[0,1].map(i=>`<rect x="40" y="${72+i*12}" width="${i?40:60}" height="5" rx="2" fill="#4c1d95"/>`).join('')}${[0,1,2].map(i=>`<rect x="66" y="${140+i*11}" width="${[100,80,60][i]}" height="5" rx="2" fill="#0a2a1d"/>`).join('')}
     <path d="M168 128 l-8 -8" stroke="#f4b52a" stroke-width="3"/><path d="M196 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#f4b52a"/>
-    ${chip('chat$chat()', 20, 222)}`
+    ${chip('attention(Q,K,V)', 20, 222)}`
 };
 document.querySelectorAll('[data-cart]').forEach(el => el.innerHTML = `<svg viewBox="0 0 240 244" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${cart[el.dataset.cart] || ''}</svg>`);
 
