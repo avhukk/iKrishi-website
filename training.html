@@ -81,10 +81,84 @@
 <div class="chips"><span>Taught in Python</span><span>1 to 3 months each</span><span>On campus, online or hybrid</span><span>Capstone on your own data</span></div>
 <div class="jump" role="navigation" aria-label="On this page"><a href="#courses">Programme Catalogue</a><a href="#how">How We Teach</a><a href="#why-python">Why Python</a><a class="jp" href="past-programmes.html">Past Programmes</a></div></div><div class="art" data-cart="training"></div></div></div>
 
+<!-- ===== FP pathway diagram: START ===== -->
+<style>
+.fpx{--fp-dl:var(--leaf,#23883b);--fp-geo:#2f9fb8;--fp-base:var(--mut,#6b7f73);margin-top:26px}
+.fpx-st,.fpx-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:52px}
+.fpx-st{margin-bottom:14px}
+.fpx-st div{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:9px;border-bottom:1px solid var(--line)}
+.fpx-d{position:relative}
+.fpx-g{grid-template-rows:auto auto auto;row-gap:16px;position:relative;z-index:1}
+.fpx-w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.fpx-w path{fill:none;stroke-width:2}
+.fpx-w circle{fill:var(--bg,#fff);stroke-width:2}
+.fpx-c{display:block;align-self:center;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.fpx-c:hover{transform:translateY(-2px);border-color:var(--fp-dl)}
+.fpx-c:hover b{color:var(--leaf)}
+.fpx-c[data-t]::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:3px}
+.fpx-c[data-t=dl]::before{background:var(--fp-dl)}.fpx-c[data-t=geo]::before{background:var(--fp-geo)}
+.fpx-c .pcode{margin-bottom:8px}
+.fpx-c b{display:block;font-size:16px;line-height:1.35;margin:8px 0}
+.fpx-m{display:flex;flex-wrap:wrap;gap:6px}
+.fpx-m span{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.fpx-r{display:none;margin-top:8px;font-size:13px;color:var(--mut)}
+#fpx1{grid-column:1;grid-row:1/4}#fpx2{grid-column:2;grid-row:1/4}
+#fpx3{grid-column:3;grid-row:1/3}#fpx5{grid-column:3;grid-row:3}
+#fpx4{grid-column:4;grid-row:1}#fpx6{grid-column:4;grid-row:2}
+.fpx-k{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--mut)}
+.fpx-k i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
+@media(max-width:880px){
+ .fpx-st,.fpx-w{display:none}
+ .fpx-g{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
+ .fpx-g>.fpx-c{grid-column:1!important;grid-row:auto!important}
+ .fpx-r{display:block}
+ #fpx1{order:1}#fpx2{order:2}#fpx3{order:3}#fpx4{order:4}#fpx6{order:5}#fpx5{order:6}
+}
+</style>
 <div class="band wrap">
-  <div class="sh"><h2>A Clear Path From Mathematics to Models</h2><p class="lead">The programmes form a natural progression. Together they form the iKrishi First Principles Series, FP1 to FP6. Institutions may adopt the complete sequence or begin at the stage that best suits their faculty.</p></div>
-  <div class="path"><div class="pstep"><a href="course-math.html"><span class="pcode">FP1</span><b>Mathematical Foundations of Statistical Learning</b><small>12 weeks · Beginner to intermediate</small></a></div><div class="pstep"><a href="course-ml.html"><span class="pcode">FP2</span><b>Statistical Learning</b><small>8 weeks · Intermediate</small></a></div><div class="pstep pfork"><a href="course-dl.html"><span class="pcode">FP3</span><b>Neural Networks and Deep Learning</b><small>8 weeks · Advanced</small></a><a href="course-geo.html"><span class="pcode">FP5</span><b>Spatial Statistics and Remote Sensing</b><small>8 weeks · Intermediate to advanced</small></a></div><div class="pstep pfork"><a href="course-cv.html"><span class="pcode">FP4</span><b>Convolutional Neural Networks for Agricultural Imagery</b><small>6 weeks · Advanced</small></a><a href="course-genai.html"><span class="pcode">FP6</span><b>Transformers and Language Models</b><small>6 weeks · Advanced</small></a></div></div><p class="pany">FP4 and FP6 follow FP3; FP5 follows FP2. Every week of every programme follows the same four steps: <b>Derive</b> the method on paper, <b>Build</b> it from scratch in Python, <b>Verify</b> it against an established library, and <b>Apply</b> it to agricultural data.</p>
+  <div class="sh"><h2>A Clear Path From Mathematics to Models</h2><p class="lead">The six programmes of the iKrishi First Principles Series, FP1 to FP6, build on one another. Institutions may adopt the complete sequence or begin at the stage that best suits their faculty.</p></div>
+  <div class="fpx">
+    <div class="fpx-st" aria-hidden="true"><div>01 Foundations</div><div>02 Core</div><div>03 Specialise</div><div>04 Apply</div></div>
+    <div class="fpx-d">
+      <svg class="fpx-w" aria-hidden="true"></svg>
+      <div class="fpx-g">
+        <a class="fpx-c" id="fpx1" href="course-math.html"><span class="pcode">FP1</span><b>Mathematical Foundations of Statistical Learning</b><div class="fpx-m"><span>12 weeks</span><span>Beginner to intermediate</span></div><div class="fpx-r">Starting point, no prerequisite</div></a>
+        <a class="fpx-c" id="fpx2" href="course-ml.html"><span class="pcode">FP2</span><b>Statistical Learning</b><div class="fpx-m"><span>8 weeks</span><span>Intermediate</span></div><div class="fpx-r">After FP1</div></a>
+        <a class="fpx-c" id="fpx3" data-t="dl" href="course-dl.html"><span class="pcode">FP3</span><b>Neural Networks and Deep Learning</b><div class="fpx-m"><span>8 weeks</span><span>Advanced</span></div><div class="fpx-r">After FP2</div></a>
+        <a class="fpx-c" id="fpx5" data-t="geo" href="course-geo.html"><span class="pcode">FP5</span><b>Spatial Statistics and Remote Sensing</b><div class="fpx-m"><span>8 weeks</span><span>Intermediate to advanced</span></div><div class="fpx-r">After FP2</div></a>
+        <a class="fpx-c" id="fpx4" data-t="dl" href="course-cv.html"><span class="pcode">FP4</span><b>Convolutional Neural Networks for Agricultural Imagery</b><div class="fpx-m"><span>6 weeks</span><span>Advanced</span></div><div class="fpx-r">After FP3</div></a>
+        <a class="fpx-c" id="fpx6" data-t="dl" href="course-genai.html"><span class="pcode">FP6</span><b>Transformers and Language Models</b><div class="fpx-m"><span>6 weeks</span><span>Advanced</span></div><div class="fpx-r">After FP3</div></a>
+      </div>
+    </div>
+    <div class="fpx-k"><span><i style="background:var(--fp-base)"></i>Common foundation</span><span><i style="background:var(--fp-dl)"></i>Deep learning track</span><span><i style="background:var(--fp-geo)"></i>Geospatial track</span></div>
+  </div>
+  <p class="pany">Every week of every programme follows the same four steps: <b>Derive</b> the method on paper, <b>Build</b> it from scratch in Python, <b>Verify</b> it against an established library, and <b>Apply</b> it to agricultural data.</p>
 </div>
+<script>
+(function(){
+  var links=[["fpx1","fpx2","base"],["fpx2","fpx3","dl"],["fpx2","fpx5","geo"],["fpx3","fpx4","dl"],["fpx3","fpx6","dl"]];
+  var root=document.querySelector(".fpx"),svg=root.querySelector(".fpx-w"),box=root.querySelector(".fpx-d");
+  function draw(){
+    if(getComputedStyle(svg).display==="none")return;
+    var cs=getComputedStyle(root),col={base:cs.getPropertyValue("--fp-base").trim()||"#6b7f73",dl:cs.getPropertyValue("--fp-dl").trim()||"#23883b",geo:cs.getPropertyValue("--fp-geo").trim()||"#2f9fb8"};
+    var b=box.getBoundingClientRect(),out="";
+    svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
+    links.forEach(function(l){
+      var a=document.getElementById(l[0]).getBoundingClientRect(),c=document.getElementById(l[1]).getBoundingClientRect(),k=col[l[2]];
+      var x1=a.right-b.left,y1=a.top+a.height/2-b.top,x2=c.left-b.left-7,y2=c.top+c.height/2-b.top,mx=(x1+x2)/2;
+      out+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" stroke="'+k+'"/>';
+      out+='<path d="M'+(x2-6)+','+(y2-5)+' L'+(x2+1)+','+y2+' L'+(x2-6)+','+(y2+5)+'" stroke="'+k+'" stroke-linecap="round" stroke-linejoin="round"/>';
+      out+='<circle cx="'+x1+'" cy="'+y1+'" r="3.5" stroke="'+k+'"/>';
+    });
+    svg.innerHTML=out;
+  }
+  window.addEventListener("resize",draw);window.addEventListener("load",draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  draw();
+})();
+</script>
+<!-- ===== FP pathway diagram: END ===== -->
 
 <div class="band wrap sec" id="courses">
   <div class="sh"><h2>Programme Catalogue</h2><p class="lead">Each programme is described in full on its own page, with a week-by-week syllabus, libraries, problem set and capstone. Programmes of interest may be shortlisted here for a single, consolidated enquiry.</p></div>
