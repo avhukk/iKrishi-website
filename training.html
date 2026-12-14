@@ -81,10 +81,84 @@
 <div class="chips"><span>Taught entirely in R</span><span>1 to 3 months each</span><span>On campus, online or hybrid</span><span>Capstone on your own data</span></div>
 <div class="jump" role="navigation" aria-label="On this page"><a href="#courses">Programme Catalogue</a><a href="#how">How We Teach</a><a href="#why-r">Why R</a><a class="jp" href="past-programmes.html">Past Programmes</a></div></div><div class="art" data-cart="training"></div></div></div>
 
+<!-- ===== Pathway diagram: START ===== -->
+<style>
+.fpx{--fp-dl:var(--leaf);--fp-geo:light-dark(#1f8fa8,#4fb3c9);--fp-base:var(--mut);margin-top:26px}
+.fpx-st,.fpx-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:52px}
+.fpx-st{margin-bottom:14px}
+.fpx-st div{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:9px;border-bottom:1px solid var(--line)}
+.fpx-d{position:relative}
+.fpx-g{grid-template-rows:auto auto;row-gap:16px;position:relative;z-index:1}
+.fpx-w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.fpx-w path{fill:none;stroke-width:2}
+.fpx-w circle{fill:var(--bg);stroke-width:2}
+.fpx-w .k-base{stroke:var(--fp-base)}.fpx-w .k-dl{stroke:var(--fp-dl)}.fpx-w .k-geo{stroke:var(--fp-geo)}
+.fpx-c{display:block;align-self:center;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.fpx-c:hover{transform:translateY(-2px);border-color:var(--leaf)}
+.fpx-c:hover b{color:var(--leaf)}
+.fpx-c[data-t]::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:3px}
+.fpx-c[data-t=dl]::before{background:var(--fp-dl)}.fpx-c[data-t=geo]::before{background:var(--fp-geo)}
+.fpx-c b{display:block;font-size:16px;line-height:1.35;margin:0 0 10px}
+.fpx-m{display:flex;flex-wrap:wrap;gap:6px}
+.fpx-m span{font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.fpx-r{display:none;margin-top:8px;font-size:13px;color:var(--mut)}
+#fpx1{grid-column:1;grid-row:1/3}#fpx2{grid-column:2;grid-row:1/3}
+#fpx3{grid-column:3;grid-row:1}#fpx5{grid-column:3;grid-row:2}#fpx4{grid-column:4;grid-row:1}
+.fpx-any{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;padding:16px 18px;border:1.5px dashed var(--line);border-radius:14px;text-decoration:none;color:inherit}
+.fpx-any:hover{border-color:var(--leaf)}.fpx-any:hover b{color:var(--leaf)}
+.fpx-any small{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fpx-any b{font-size:16px}.fpx-any span{color:var(--mut);font-size:14.5px}
+.fpx-k{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mut)}
+.fpx-k i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
+@media(max-width:880px){
+ .fpx-st,.fpx-w{display:none}
+ .fpx-g{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
+ .fpx-g>.fpx-c{grid-column:1!important;grid-row:auto!important}
+ .fpx-r{display:block}
+ #fpx1{order:1}#fpx2{order:2}#fpx3{order:3}#fpx4{order:4}#fpx5{order:5}
+}
+</style>
 <div class="band wrap">
   <div class="sh"><h2>A Clear Path From Mathematics to Models</h2><p class="lead">The programmes form a natural progression. Institutions may adopt the complete sequence or begin at the stage that best suits their faculty; Generative AI with R stands on its own at any point.</p></div>
-  <div class="path"><div class="pstep"><a href="course-math.html"><b>Mathematics for Machine Learning</b><small>12 weeks · Beginner to intermediate</small></a></div><div class="pstep"><a href="course-ml.html"><b>Machine Learning with R for Agricultural Research</b><small>8 weeks · Intermediate</small></a></div><div class="pstep"><a href="course-dl.html"><b>Deep Learning with R</b><small>8 weeks · Intermediate to advanced</small></a></div><div class="pstep pfork"><a href="course-cv.html"><b>Computer Vision with R for Agriculture</b><small>6 weeks · Intermediate</small></a><a href="course-geo.html"><b>Satellite, Weather and Spatial Data Science with R</b><small>8 weeks · Intermediate</small></a></div></div><p class="pany"><a href="course-genai.html"><b>Generative AI with R</b></a> (4 weeks) can be taken at any stage, with no ML background.</p>
+  <div class="fpx">
+    <div class="fpx-st" aria-hidden="true"><div>01 Foundations</div><div>02 Core</div><div>03 Specialise</div><div>04 Apply</div></div>
+    <div class="fpx-d">
+      <svg class="fpx-w" aria-hidden="true"></svg>
+      <div class="fpx-g">
+        <a class="fpx-c" id="fpx1" href="course-math.html"><b>Mathematics for Machine Learning</b><div class="fpx-m"><span>12 weeks</span><span>Beginner to intermediate</span></div><div class="fpx-r">Starting point</div></a>
+        <a class="fpx-c" id="fpx2" href="course-ml.html"><b>Machine Learning with R for Agricultural Research</b><div class="fpx-m"><span>8 weeks</span><span>Intermediate</span></div><div class="fpx-r">After Mathematics for ML</div></a>
+        <a class="fpx-c" id="fpx3" data-t="dl" href="course-dl.html"><b>Deep Learning with R</b><div class="fpx-m"><span>8 weeks</span><span>Intermediate to advanced</span></div><div class="fpx-r">After Machine Learning with R</div></a>
+        <a class="fpx-c" id="fpx5" data-t="geo" href="course-geo.html"><b>Satellite, Weather and Spatial Data Science with R</b><div class="fpx-m"><span>8 weeks</span><span>Intermediate</span></div><div class="fpx-r">After Machine Learning with R</div></a>
+        <a class="fpx-c" id="fpx4" data-t="dl" href="course-cv.html"><b>Computer Vision with R for Agriculture</b><div class="fpx-m"><span>6 weeks</span><span>Intermediate</span></div><div class="fpx-r">After Deep Learning with R</div></a>
+      </div>
+    </div>
+    <a class="fpx-any" href="course-genai.html"><small>Open entry</small><b>Generative AI with R</b><span>4 weeks · Can be taken at any stage, with no ML background</span></a>
+    <div class="fpx-k"><span><i style="background:var(--fp-base)"></i>Common foundation</span><span><i style="background:var(--fp-dl)"></i>Deep learning track</span><span><i style="background:var(--fp-geo)"></i>Spatial data track</span></div>
+  </div>
 </div>
+<script>
+(function(){
+  var links=[["fpx1","fpx2","base"],["fpx2","fpx3","dl"],["fpx2","fpx5","geo"],["fpx3","fpx4","dl"]];
+  var root=document.querySelector(".fpx"),svg=root.querySelector(".fpx-w"),box=root.querySelector(".fpx-d");
+  function draw(){
+    if(getComputedStyle(svg).display==="none")return;
+    var b=box.getBoundingClientRect(),out="";
+    svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
+    links.forEach(function(l){
+      var a=document.getElementById(l[0]).getBoundingClientRect(),c=document.getElementById(l[1]).getBoundingClientRect(),k="k-"+l[2];
+      var x1=a.right-b.left,y1=a.top+a.height/2-b.top,x2=c.left-b.left-7,y2=c.top+c.height/2-b.top,mx=(x1+x2)/2;
+      out+='<path class="'+k+'" d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'"/>';
+      out+='<path class="'+k+'" d="M'+(x2-6)+','+(y2-5)+' L'+(x2+1)+','+y2+' L'+(x2-6)+','+(y2+5)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+      out+='<circle class="'+k+'" cx="'+x1+'" cy="'+y1+'" r="3.5"/>';
+    });
+    svg.innerHTML=out;
+  }
+  window.addEventListener("resize",draw);window.addEventListener("load",draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
+<!-- ===== Pathway diagram: END ===== -->
 
 <div class="band wrap sec" id="courses">
   <div class="sh"><h2>Programme Catalogue</h2><p class="lead">Each programme is described in full on its own page, with a week-by-week syllabus, tools and capstone. Programmes of interest may be shortlisted here for a single, consolidated enquiry.</p></div>
