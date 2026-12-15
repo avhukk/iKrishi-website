@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem('ik_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Models | iKrishi</title>
+<meta name="claude:search" content="FP7 Generative Models: a 6-week programme taught in Python by iKrishi. How machines learn to generate data, derived from first principles: autoencoders, the evidence lower bound behind variational autoencoders, the adversarial game behind GANs, and the denoising process behind diffusion models. Part of the iKrishi website, a green-themed site for AI and Computational Research in Agriculture with separate pages for each vertical.">
+<meta name="description" content="FP7 Generative Models: a 6-week programme taught in Python by iKrishi. How machines learn to generate data, derived from first principles: autoencoders, the evidence lower bound behind variational autoencoders, the adversarial game behind GANs, and the denoising process behind diffusion models.">
+<meta property="og:title" content="Generative Models | iKrishi">
+<meta property="og:description" content="FP7 Generative Models: a 6-week programme taught in Python by iKrishi. How machines learn to generate data, derived from first principles: autoencoders, the evidence lower bound behind variational autoencoders, the adversarial game behind GANs, and the denoising process behind diffusion models.">
+<meta property="og:image" content="assets/ikrishi-logo-highres.png">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="index.html" aria-label="iKrishi home"><svg class="ik-mark" width="40" height="40" viewBox="-68 -68 136 136" aria-hidden="true"><circle r="60" fill="none" stroke="#6a1fb0" stroke-width="4"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#d7263d" transform="rotate(0) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#9d1f74" transform="rotate(72) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#6a1fb0" transform="rotate(144) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#9d1f74" transform="rotate(216) scale(.84)"/><path d="M0 -6 C -19 -17 -21 -43 0 -55 C 21 -43 19 -17 0 -6Z" fill="#d7263d" transform="rotate(288) scale(.84)"/><circle r="8" fill="#fff"/><circle r="4.5" fill="#d7263d"/><g class="ik-orb" transform="rotate(55)"><animateTransform attributeName="transform" type="rotate" from="55" to="415" dur="6s" repeatCount="indefinite"/><circle cx="0" cy="-60" r="9" fill="#d7263d" stroke="#fff" stroke-width="3"/></g></svg><span><span style="color:var(--lp)">i</span><span style="color:var(--lr)">Krishi</span></span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html">Home</a><div class="dd"><a class="ddp" href="training.html" aria-haspopup="true">AI Training for Agriculture</a><div class="ddm" role="menu"><a role="menuitem" href="training.html">Current Programmes<small>Specialised programmes for agricultural institutions</small></a><a role="menuitem" href="past-programmes.html">Past Programmes<small>Delivered programmes and certificates</small></a></div></div><div class="dd"><a class="ddp cta-link" href="research.html" aria-haspopup="true">Research</a><div class="ddm" role="menu"><a role="menuitem" href="research.html#ongoing">Ongoing Research in Meteorology<small>Rainfall, climate projections, forecast verification</small></a><a role="menuitem" href="research.html#weather">Weather Advisory<small>Which forecasts to trust, and how far ahead</small></a><a role="menuitem" href="research.html#satellite">Satellite Imagery<small>Crop monitoring from Sentinel-2</small></a><a role="menuitem" href="research.html#analytics">Analytics<small>Yield, pest and soil models</small></a><a role="menuitem" href="research.html#iot">IoT Applications<small>Field sensors for ground truth</small></a><a role="menuitem" href="research.html#publications">Talks and Research Agenda<small>Where we have spoken, what comes next</small></a><a role="menuitem" href="research.html#collaborate">Research Collaboration<small>Bring your data and questions</small></a></div></div><div class="dd"><a class="ddp" href="demos.html" aria-haspopup="true">Demos</a><div class="ddm" role="menu"><a role="menuitem" href="demos.html">Demo Hub<small>All demonstrations in one place</small></a><a role="menuitem" href="demo-weather.html">Weather Model Comparison<small>Forecast models against observed rainfall</small></a><a role="menuitem" href="demo-satellite.html">Satellite View of Dharwad<small>Sentinel-2 imagery with field weather</small></a><a role="menuitem" href="demo-vegetation.html">Vegetation Index Tool<small>NDVI and greenness of crop photos</small></a></div></div><a href="advisory.html">Advisory Council</a><a class="kn-link" href="farmers.html" lang="kn">ರೈತರಿಗೆ</a>  </nav><button class="thm" id="thm" type="button" aria-label="Switch to dark mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+</div></header>
+<main>
+<div class="vh band"><div class="wrap in"><div><span class="pill on">FP7 · Specialisation</span><h1>Generative Models</h1><p class="hsub">Autoencoders, variational autoencoders, generative adversarial networks and diffusion models</p><p>How machines learn to generate data, derived from first principles: autoencoders, the evidence lower bound behind variational autoencoders, the adversarial game behind GANs, and the denoising process behind diffusion models.</p>
+<div class="chips"><span>6 weeks</span><span>Advanced</span><span>45 problems</span><span>Taught in Python</span><span>Capstone on your own data</span></div>
+<div class="hbtns"><a class="btn p" href="mailto:ikrishi@zohomail.in?subject=AI%20training%20enquiry%3A%20FP7%20Generative%20Models&amp;body=Hello%20iKrishi%20team%2C%0A%0AWe%20are%20interested%20in%3A%0A-%20FP7%20Generative%20Models%0A%0AInstitution%3A%0ANumber%20of%20participants%3A%0APreferred%20dates%20or%20semester%3A%0AFormat%20%28on%20campus%20/%20online%20/%20hybrid%29%3A%0A%0AThank%20you.">Enquire About This Programme</a><a class="btn g" href="training.html#courses">All Programmes</a></div></div><div class="art" data-cart="gen"></div></div></div>
+<div class="band wrap"><div class="cl"><div>
+<div class="info"><div><h3>Who It Is For</h3><p>Faculty and research scholars who work with images, spectra or sensor data and wish to understand, build and judge generative models, including for augmenting scarce agricultural datasets.</p></div><div><h3>Prerequisites</h3><p>Neural Networks and Deep Learning (FP3), or equivalent experience training networks in PyTorch.</p></div></div>
+<div class="sh" style="margin-top:26px"><h2>Agritech Applications</h2><p class="lead">Every method in the programme is taken through to a use in agriculture. These are the applications participants build.</p></div>
+<div class="ucg"><div class="uc"><b>Data for rare diseases</b><span>Synthetic images to supplement scarce examples of uncommon diseases.</span></div><div class="uc"><b>Faulty sensor detection</b><span>Autoencoders that flag anomalous readings from field sensor networks.</span></div><div class="uc"><b>Filling cloud gaps</b><span>Generative models that reconstruct cloud-covered parts of satellite images.</span></div><div class="uc"><b>Disease progression</b><span>Conditional models that show how symptoms develop by stage.</span></div></div>
+<p class="pk-also"><b>Data used:</b> PlantVillage leaf images, Field sensor logs, Sentinel-2 imagery.</p>
+
+<h2 style="margin-top:26px">Python Libraries You Will Use</h2>
+<div class="ltg"><figure class="lt"><img src="assets/pylogo/pytorch.svg" alt="PyTorch logo" loading="lazy"><figcaption>PyTorch</figcaption></figure><figure class="lt"><span class="ln">torchvision</span><figcaption>torchvision</figcaption></figure><figure class="lt"><img src="assets/pylogo/numpy.svg" alt="NumPy logo" loading="lazy"><figcaption>NumPy</figcaption></figure><figure class="lt"><img src="assets/pylogo/scikit-learn.png" alt="scikit-learn logo" loading="lazy"><figcaption>scikit-learn</figcaption></figure><figure class="lt"><img src="assets/pylogo/matplotlib.svg" alt="Matplotlib logo" loading="lazy"><figcaption>Matplotlib</figcaption></figure><figure class="lt"><img src="assets/pylogo/jupyter.svg" alt="Jupyter logo" loading="lazy"><figcaption>Jupyter</figcaption></figure></div>
+<p class="pk-also"><b>Also used:</b> torchmetrics (FID), Hugging Face diffusers (reference only).</p>
+<p class="pk-note">Logos belong to their respective projects and are shown only to identify the tools taught. Libraries without a published logo are shown by name.</p>
+<h2 style="margin-top:26px">How Each Week Works</h2>
+<div class="method"><div class="st-d"><b>Derive</b><span>The method on paper, from its assumptions to its result.</span></div><div class="st-b"><b>Build</b><span>Written from scratch in Python, without the library that implements it.</span></div><div class="st-v"><b>Verify</b><span>Checked against an established library until the results agree.</span></div><div class="st-a"><b>Apply</b><span>Used on agricultural data, with an honest assessment of the result.</span></div></div>
+<p class="pk-also">The programme carries a numbered set of 45 problems, part proof and part code, which forms its backbone.</p>
+<h2 style="margin-top:26px">Week-by-Week Syllabus</h2>
+<div class="wk"><div class="n">Week<b>1</b></div><div><h3>Autoencoders and Representation Learning</h3>
+<div class="st st-d"><b>Derive</b><ul><li>Undercomplete, sparse and denoising autoencoders</li><li>Why a linear autoencoder recovers the principal subspace, proved</li><li>Reconstruction error as an anomaly score</li></ul></div>
+<div class="st st-b"><b>Build</b><p>A linear autoencoder in NumPy and a convolutional autoencoder in PyTorch.</p></div>
+<div class="st st-v"><b>Verify</b><p>The learned subspace compared with scikit-learn PCA.</p></div>
+<div class="st st-a"><b>Apply</b><p>Detecting faulty readings from field sensors.</p></div></div></div><div class="wk"><div class="n">Week<b>2</b></div><div><h3>Variational Autoencoders</h3>
+<div class="st st-d"><b>Derive</b><ul><li>Latent-variable models and the evidence lower bound, derived</li><li>The KL divergence between Gaussians in closed form</li><li>The reparameterisation trick and why it makes training possible</li></ul></div>
+<div class="st st-b"><b>Build</b><p>A variational autoencoder built from its loss upward.</p></div>
+<div class="st st-v"><b>Verify</b><p>The KL term checked against torch.distributions.</p></div>
+<div class="st st-a"><b>Apply</b><p>A latent space of leaf images, and the traits it organises.</p></div></div></div><div class="wk"><div class="n">Week<b>3</b></div><div><h3>Generative Adversarial Networks</h3>
+<div class="st st-d"><b>Derive</b><ul><li>The minimax objective and the optimal discriminator, derived</li><li>The link to the Jensen–Shannon divergence</li><li>Mode collapse; the Wasserstein objective and gradient penalty</li></ul></div>
+<div class="st st-b"><b>Build</b><p>A DCGAN and a Wasserstein GAN with gradient penalty.</p></div>
+<div class="st st-v"><b>Verify</b><p>The optimal discriminator verified numerically on a one-dimensional problem.</p></div>
+<div class="st st-a"><b>Apply</b><p>Synthetic images of a rare crop disease.</p></div></div></div><div class="wk"><div class="n">Week<b>4</b></div><div><h3>Conditional Generation</h3>
+<div class="st st-d"><b>Derive</b><ul><li>Conditional VAEs and conditional GANs</li><li>Image-to-image translation</li><li>Controlling what a model generates</li></ul></div>
+<div class="st st-b"><b>Build</b><p>A conditional GAN that generates images for a chosen class.</p></div>
+<div class="st st-v"><b>Verify</b><p>Class-conditional samples checked with an independent classifier.</p></div>
+<div class="st st-a"><b>Apply</b><p>Generating examples for each stage of a disease.</p></div></div></div><div class="wk"><div class="n">Week<b>5</b></div><div><h3>Diffusion Models</h3>
+<div class="st st-d"><b>Derive</b><ul><li>The forward noising process and its closed form, derived</li><li>The denoising objective of DDPM and its link to score matching</li><li>Sampling, the number of steps, and guidance</li></ul></div>
+<div class="st st-b"><b>Build</b><p>A denoising diffusion model for small images.</p></div>
+<div class="st st-v"><b>Verify</b><p>The closed-form forward process checked against step-by-step simulation.</p></div>
+<div class="st st-a"><b>Apply</b><p>Generating leaf images with and without disease.</p></div></div></div><div class="wk"><div class="n">Week<b>6</b></div><div><h3>Evaluating and Using Generative Models</h3>
+<div class="st st-d"><b>Derive</b><ul><li>The Fréchet Inception Distance and its assumptions</li><li>Synthetic data for augmentation: when it helps and when it misleads</li><li>Misuse, attribution and responsible release</li></ul></div>
+<div class="st st-b"><b>Build</b><p>The Fréchet Inception Distance computed from scratch.</p></div>
+<div class="st st-v"><b>Verify</b><p>torchmetrics FrechetInceptionDistance.</p></div>
+<div class="st st-a"><b>Apply</b><p>Measuring whether synthetic images improve a disease classifier.</p></div></div></div>
+<div class="caps"><span class="k">Capstone project</span><h3>Generate, Then Prove It Helps</h3><p>Participants build a generative model for agricultural data from their own research, verify its components, and test with a held-out evaluation whether its samples improve a downstream task.</p></div>
+<div class="two"><div><h2>Outcomes</h2><ul><li>Derive the objectives of VAEs, GANs and diffusion models</li><li>Implement each family of generative model in PyTorch</li><li>Evaluate generated data with appropriate metrics</li><li>Judge when synthetic data helps an agricultural task</li></ul></div>
+<div><h2>Assessment</h2><ul><li>Weekly problem sets</li><li>The variational autoencoder as a graded exercise</li><li>Capstone notebook and presentation</li></ul></div></div>
+</div>
+<aside class="snap" aria-label="Programme snapshot"><h3>Programme Snapshot</h3><dl>
+<div><dt>Code</dt><dd>FP7</dd></div>
+<div><dt>Duration</dt><dd>6 weeks</dd><dd style="font-weight:400;font-size:14px;color:var(--mut)">Can be run in 5 weeks or extended to 8</dd></div>
+<div><dt>Weekly commitment</dt><dd>About 6 contact hours a week, plus 4 hours of problem sets</dd></div>
+<div><dt>Level</dt><dd>Advanced</dd></div>
+<div><dt>Format</dt><dd>On campus, online or hybrid</dd></div>
+<div><dt>Tech stack</dt><dd class="stack2"><span>Python 3</span><span>Jupyter or Google Colab with GPU</span><span>PyTorch and torchvision</span><span>NumPy</span><span>scikit-learn</span></dd></div>
+</dl><a class="btn p" href="mailto:ikrishi@zohomail.in?subject=AI%20training%20enquiry%3A%20FP7%20Generative%20Models&amp;body=Hello%20iKrishi%20team%2C%0A%0AWe%20are%20interested%20in%3A%0A-%20FP7%20Generative%20Models%0A%0AInstitution%3A%0ANumber%20of%20participants%3A%0APreferred%20dates%20or%20semester%3A%0AFormat%20%28on%20campus%20/%20online%20/%20hybrid%29%3A%0A%0AThank%20you.">Enquire About This Programme</a><span class="em">ikrishi@zohomail.in</span></aside>
+</div></div>
+<div class="band wrap" style="padding-top:0"><div class="cta2"><div><h2>Bring This Programme to Your Institution</h2><p>We would be pleased to tailor this programme to your cohort, academic calendar and research priorities, with examples drawn from your department's crops and data.</p></div>
+<div class="r"><span class="mailt">ikrishi@zohomail.in</span><a class="btn p" href="mailto:ikrishi@zohomail.in?subject=AI%20training%20enquiry%3A%20FP7%20Generative%20Models&amp;body=Hello%20iKrishi%20team%2C%0A%0AWe%20are%20interested%20in%3A%0A-%20FP7%20Generative%20Models%0A%0AInstitution%3A%0ANumber%20of%20participants%3A%0APreferred%20dates%20or%20semester%3A%0AFormat%20%28on%20campus%20/%20online%20/%20hybrid%29%3A%0A%0AThank%20you.">Write to Us</a></div></div></div>
+</main>
+<footer class="band"><div class="wrap">
+  
+  <div class="fg">
+    <div><img src="assets/ikrishi-logo-dark.svg" alt="iKrishi" width="170" height="51" style="margin-bottom:10px"><p style="margin:0">AI and Computational Research in Agriculture. Dharwad, Karnataka, India.</p></div>
+    <div><h4>What We Do</h4><a href="training.html" aria-current="page">AI Training for Agriculture</a><a href="past-programmes.html">Past Programmes</a><a href="research.html">Research</a><a href="demos.html">Demos</a></div>
+    <div><h4>Research Areas</h4><a href="research.html#weather">Weather Advisory</a><a href="research.html#satellite">Satellite Imagery</a><a href="research.html#analytics">Analytics</a><a href="research.html#iot">IoT</a><a href="research.html#ongoing">Ongoing Research</a><a href="research.html#publications">Talks and Research Agenda</a></div>
+    <div><h4>About</h4><a href="about.html">About Us</a><a href="advisory.html">Advisory Council</a><a href="about.html#roadmap">Roadmap</a><a href="past-programmes.html">Certificates</a></div>
+    <div><h4>Contact</h4><a href="research.html#collaborate">Research Collaboration</a><a href="mailto:ikrishi@zohomail.in">ikrishi@zohomail.in</a></div>
+  </div>
+  <div class="cp">© 2026 iKrishi · Dharwad, Karnataka, India</div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

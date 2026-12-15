@@ -194,6 +194,13 @@ const cart = {
     <g transform="translate(150 34) rotate(-18)"><rect x="-10" y="-7" width="20" height="14" rx="2" fill="#eaf4ee"/><rect x="-36" y="-5" width="22" height="10" fill="#3b82c4"/><rect x="14" y="-5" width="22" height="10" fill="#3b82c4"/></g>
     <path d="M30 60 q20 -14 40 0 t40 0" stroke="#9cc3da" stroke-width="2" fill="none"/><circle cx="46" cy="40" r="10" fill="#f4b52a"/>
     ${chip('rasterio.open()', 20, 222)}`,
+  gen: `<rect x="18" y="52" width="58" height="58" rx="6" fill="#1b3a2c"/>${Array.from({length:49},(_,i)=>`<rect x="${22+(i%7)*7.4}" y="${56+Math.floor(i/7)*7.4}" width="6" height="6" rx="1" fill="${['#c4b5fd','#4cc163','#f4b52a','#9fb7a8','#ffffff'][(i*7+3)%5]}" opacity="${0.35+((i*13)%7)/10}"/>`).join('')}
+    <rect x="92" y="52" width="58" height="58" rx="6" fill="#1b3a2c"/>${Array.from({length:49},(_,i)=>{const x=i%7,y=Math.floor(i/7),d=Math.hypot(x-3,y-3);return `<rect x="${96+x*7.4}" y="${56+y*7.4}" width="6" height="6" rx="1" fill="${d<2.4?'#4cc163':((i*5)%3?'#9fb7a8':'#c4b5fd')}" opacity="${d<2.4?0.9:0.35}"/>`}).join('')}
+    <rect x="166" y="52" width="58" height="58" rx="6" fill="#eaf4ee"/><path d="M195 62 C214 70 216 92 195 102 C174 92 176 70 195 62z" fill="#4cc163"/><path d="M195 64 V100" stroke="#145d27" stroke-width="2"/><circle cx="203" cy="80" r="4" fill="#f4b52a"/>
+    <path d="M78 81 h10 m-4 -4 l4 4 -4 4 M152 81 h10 m-4 -4 l4 4 -4 4" stroke="#f4b52a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <text x="47" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#9fb7a8">noise</text><text x="195" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#9fb7a8">sample</text>
+    <path d="M30 150 C70 175 110 140 150 160 S210 170 220 150" stroke="#c4b5fd" stroke-width="3" fill="none"/><circle cx="30" cy="150" r="5" fill="#c4b5fd"/><circle cx="220" cy="150" r="5" fill="#4cc163"/>
+    ${chip('denoise(x_t, t)', 20, 222)}`,
   genai: `<rect x="128" y="34" width="70" height="88" rx="6" fill="#eaf4ee" transform="rotate(8 163 78)"/><rect x="118" y="40" width="70" height="88" rx="6" fill="#ffffff"/>
     ${[0,1,2,3,4].map(i=>`<rect x="128" y="${54+i*13}" width="${i===2?50:40}" height="5" rx="2" fill="${i===2?'#f4b52a':'#9fb7a8'}"/>`).join('')}
     <path d="M30 60 h76 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-56 l-14 12 v-12 h-6 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#c4b5fd"/>
